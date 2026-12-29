@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060A13" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Central PS5" />
+  <link id="pwaManifestLink" rel="manifest" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" />
+  <title>Central PS5 — Painel de Atalhos</title>
+
+  <!-- Fonte Inter + Noto Sans Arabic (para excelente leitura em árabe) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Arabic', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            bgMain: '#060A13',
+            bgCard: '#0F1624',
+            bgInput: '#0A101D',
+            borderSubtle: '#1E293B',
+            catPayload: '#3B82F6',
+            catLoja: '#10B981',
+            catApp: '#EC4899',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-[#060A13] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-500/30 selection:text-blue-200 overflow-x-hidden">
+
+  <!-- ==================== CABEÇALHO ==================== -->
+  <header class="sticky top-0 z-30 bg-[#060A13]/90 backdrop-blur-md border-b border-[#1E293B]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Logo Central PS5 -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shrink-0 shadow-lg shadow-blue-600/20">
+          <!-- Ícone geométrico inspirado nos símbolos do controle -->
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- Triângulo (topo esquerdo) -->
+            <path d="M7 4.5 L9.8 9.2 H4.2 Z" />
+            <!-- Círculo (topo direito) -->
+            <circle cx="17" cy="7" r="2.5" />
+            <!-- X (baixo esquerdo) -->
+            <path d="M4.8 14.8 L9.2 19.2 M9.2 14.8 L4.8 19.2" />
+            <!-- Quadrado (baixo direito) -->
+            <rect x="14.6" y="14.6" width="4.8" height="4.8" rx="0.6" />
+          </svg>
+        </div>
+        <span class="text-base sm:text-lg font-bold tracking-tight text-white truncate">Central PS5</span>
+      </div>
+
+      <!-- Ações e Status do Cabeçalho -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Badge clicável do IP atual do PS5 -->
+        <button
+          id="headerIpBadge"
+          type="button"
+          title="Clique para editar o IP do PS5"
+          class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0F1624] border border-[#1E293B] hover:border-blue-500/50 text-xs font-medium text-slate-300 transition-colors cursor-pointer"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-slate-400">PS5:</span>
+          <span id="headerIpText" dir="ltr" class="font-mono text-slate-100">192.168.0.73</span>
+        </button>
+
+        <!-- Contador de links salvos -->
+        <span id="totalLinksHeader" class="hidden md:inline-block text-xs sm:text-sm text-slate-400 font-medium whitespace-nowrap">
+          9 links salvos
+        </span>
+
+        <!-- Botão Instalar como App (PWA) -->
+        <button
+          id="installAppBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/35 text-xs font-semibold text-blue-300 hover:text-white transition-colors cursor-pointer shrink-0"
+          aria-label="Instalar como aplicativo"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="7" x2="12" y2="14"></line>
+            <polyline points="9 11 12 14 15 11"></polyline>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span data-i18n="installAppBtn" class="hidden sm:inline">Instalar App</span>
+        </button>
+
+        <!-- Link Ko-fi no topo -->
+        <a
+          href="https://ko-fi.com/victorlemes"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ko-fi"
+          class="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-[#FF5E5B]/10 hover:bg-[#FF5E5B]/20 border border-[#FF5E5B]/30 text-xs font-semibold text-[#FF8582] hover:text-white transition-colors shrink-0"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+            <line x1="6" y1="1" x2="6" y2="4" />
+            <line x1="10" y1="1" x2="10" y2="4" />
+            <line x1="14" y1="1" x2="14" y2="4" />
+          </svg>
+          <span data-i18n="supportBtn" class="hidden sm:inline">Apoiar</span>
+        </a>
+
+        <!-- Seletor de Idioma (PT / EN / ES / AR / FR / DE / RU / IT) -->
+        <div class="relative inline-flex items-center">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute start-2.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <select
+            id="langSelector"
+            aria-label="Selecionar idioma"
+            class="appearance-none h-9 ps-7 pe-6 rounded-xl bg-[#0F1624] hover:bg-slate-800 border border-[#1E293B] focus:border-blue-500 outline-none text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
+          >
+            <option value="pt">PT</option>
+            <option value="en">EN</option>
+            <option value="es">ES</option>
+            <option value="ar">AR (العربية)</option>
+            <option value="fr">FR</option>
+            <option value="de">DE</option>
+            <option value="ru">RU</option>
+            <option value="it">IT</option>
+          </select>
+          <svg class="w-3 h-3 text-slate-400 absolute end-2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <!-- Botão de Backup -->
+        <button
+          id="openBackupBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-[#0F1624] hover:bg-slate-800 border border-[#1E293B] text-xs sm:text-sm font-medium text-slate-200 transition-colors cursor-pointer shrink-0"
+          aria-label="Abrir opções de backup"
+        >
+          <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span data-i18n="backupBtn" class="hidden sm:inline">Backup</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- Título Principal (Hero) -->
+    <section class="mb-7 sm:mb-8">
+      <h1 data-i18n="heroTitle" class="text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight text-white leading-tight">
+        Todos os seus links, num só lugar
+      </h1>
+      <p data-i18n="heroSubtitle" class="mt-2.5 text-sm sm:text-base text-slate-400 max-w-2xl">
+        Payloads, lojas e apps. Configure o IP do seu PS5, cole um link ou apenas o número da porta e ele vira um atalho no painel.
+      </p>
+    </section>
+
+    <!-- ==================== BARRA DE CONFIGURAÇÃO DO IP LOCAL DO PS5 ==================== -->
+    <section class="mb-5 bg-[#0F1624] border border-[#1E293B] rounded-2xl p-4 sm:px-5 sm:py-4">
+      <form id="ipConfigForm" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+            <svg class="w-5 h-5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+              <line x1="6" y1="6" x2="6.01" y2="6"></line>
+              <line x1="6" y1="18" x2="6.01" y2="18"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <label for="ps5IpInput" data-i18n="ipLabel" class="text-xs font-bold uppercase tracking-wider text-slate-300">
+                IP Local do seu PS5
+              </label>
+              <span data-i18n="ipAutoBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-medium">
+                Atualização automática
+              </span>
+            </div>
+            <p data-i18n="ipHelp" class="text-xs text-slate-400 mt-0.5">
+              Ao alterar o IP, todos os atalhos locais (ou por porta) são atualizados automaticamente.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-48">
+            <input
+              id="ps5IpInput"
+              type="text"
+              dir="ltr"
+              inputmode="decimal"
+              placeholder="192.168.0.73"
+              autocomplete="off"
+              class="w-full h-11 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm font-mono text-white placeholder-slate-500 transition-all"
+            />
+          </div>
+          <button
+            type="submit"
+            data-i18n="saveIpBtn"
+            class="h-11 px-4 rounded-xl bg-slate-800 hover:bg-blue-600 border border-[#1E293B] hover:border-blue-500 text-sm font-semibold text-white transition-all whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Salvar IP
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== FORMULÁRIO DE CADASTRO RÁPIDO ==================== -->
+    <section class="mb-10 bg-[#0F1624] border border-[#1E293B] rounded-2xl p-4 sm:p-5 shadow-xl shadow-black/20">
+      <form id="addLinkForm" class="space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-end">
+          <!-- Campo LINK OU PORTA -->
+          <div class="lg:col-span-4">
+            <label for="linkInput" data-i18n="linkFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Link ou Porta
+            </label>
+            <input
+              id="linkInput"
+              type="text"
+              dir="ltr"
+              required
+              data-i18n-placeholder="linkFieldPlaceholder"
+              placeholder="Ex: 8080, :9090 ou https://superpsx.com"
+              autocomplete="off"
+              class="w-full h-11 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm text-white placeholder-slate-500 transition-all"
+            />
+          </div>
+
+          <!-- Campo NOME (Opcional) -->
+          <div class="lg:col-span-3">
+            <label for="nameInput" data-i18n="nameFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Nome
+            </label>
+            <input
+              id="nameInput"
+              type="text"
+              data-i18n-placeholder="optionalPlaceholder"
+              placeholder="Opcional"
+              autocomplete="off"
+              class="w-full h-11 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm text-white placeholder-slate-500 transition-all"
+            />
+          </div>
+
+          <!-- Seletor TIPO -->
+          <div class="lg:col-span-3">
+            <span data-i18n="typeFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Tipo
+            </span>
+            <div class="grid grid-cols-3 p-1 rounded-xl bg-[#0A101D] border border-[#1E293B] h-11" role="radiogroup" aria-label="Categoria do atalho">
+              <button
+                type="button"
+                data-category="payloads"
+                class="category-selector flex items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-[#1E293B] text-white"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <polyline points="8 10 11 13 8 16" />
+                  <line x1="13" y1="16" x2="16" y2="16" />
+                </svg>
+                <span data-i18n="catPayloads">Payloads</span>
+              </button>
+              <button
+                type="button"
+                data-category="lojas"
+                class="category-selector flex items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                <span data-i18n="catLojas">Lojas</span>
+              </button>
+              <button
+                type="button"
+                data-category="apps"
+                class="category-selector flex items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+                <span data-i18n="catApps">Apps</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Botão Adicionar -->
+          <div class="lg:col-span-2">
+            <button
+              type="submit"
+              data-i18n="addBtn"
+              class="w-full h-11 px-5 rounded-xl bg-blue-500 hover:bg-blue-600 active:scale-[0.98] text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all cursor-pointer"
+            >
+              Adicionar
+            </button>
+          </div>
+        </div>
+
+        <!-- Linha auxiliar: prévia inteligente + campo opcional de ícone -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-[#1E293B]/60">
+          <!-- Prévia do link resolvido -->
+          <div id="linkPreviewHint" class="text-xs text-slate-400 flex items-center gap-1.5 min-h-[20px]"></div>
+
+          <!-- Toggle para mostrar campo de URL de ícone personalizado -->
+          <button
+            id="toggleIconFieldBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-blue-400 transition-colors self-start sm:self-auto cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span id="toggleIconFieldLabel">+ Ícone personalizado (opcional)</span>
+          </button>
+        </div>
+
+        <!-- Campo expansível de URL de ícone personalizado -->
+        <div id="customIconContainer" class="hidden pt-1">
+          <label for="iconUrlInput" data-i18n="customIconLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            URL da Imagem do Ícone (Opcional)
+          </label>
+          <input
+            id="iconUrlInput"
+            type="url"
+            dir="ltr"
+            data-i18n-placeholder="customIconPlaceholder"
+            placeholder="https://exemplo.com/icone.png — deixe vazio para usar o favicon ou ícone da categoria"
+            autocomplete="off"
+            class="w-full h-10 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm text-white placeholder-slate-500 transition-all"
+          />
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== ABAS DE FILTRO + BUSCA ==================== -->
+    <section class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1E293B] pb-3">
+      <!-- Abas -->
+      <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-1 md:pb-0 -mb-[13px]" role="tablist" aria-label="Filtrar por categoria">
+        <button
+          type="button"
+          data-filter="all"
+          class="filter-tab relative px-3 py-3 text-sm font-semibold text-white border-b-2 border-blue-500 whitespace-nowrap transition-colors cursor-pointer flex items-center gap-2"
+        >
+          <span data-i18n="filterAll">Todos</span>
+          <span id="count-all" class="text-xs font-medium text-slate-400">0</span>
+        </button>
+
+        <button
+          type="button"
+          data-filter="payloads"
+          class="filter-tab relative px-3 py-3 text-sm font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent whitespace-nowrap transition-colors cursor-pointer flex items-center gap-2"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#3B82F6]"></span>
+          <span data-i18n="catPayloads">Payloads</span>
+          <span id="count-payloads" class="text-xs font-medium text-slate-500">0</span>
+        </button>
+
+        <button
+          type="button"
+          data-filter="lojas"
+          class="filter-tab relative px-3 py-3 text-sm font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent whitespace-nowrap transition-colors cursor-pointer flex items-center gap-2"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+          <span data-i18n="catLojas">Lojas</span>
+          <span id="count-lojas" class="text-xs font-medium text-slate-500">0</span>
+        </button>
+
+        <button
+          type="button"
+          data-filter="apps"
+          class="filter-tab relative px-3 py-3 text-sm font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent whitespace-nowrap transition-colors cursor-pointer flex items-center gap-2"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#EC4899]"></span>
+          <span data-i18n="catApps">Apps</span>
+          <span id="count-apps" class="text-xs font-medium text-slate-500">0</span>
+        </button>
+      </div>
+
+      <!-- Campo de Busca -->
+      <div class="relative w-full md:w-64 shrink-0">
+        <svg class="w-4 h-4 text-slate-500 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="Buscar..."
+          autocomplete="off"
+          class="w-full h-10 ps-10 pe-4 rounded-xl bg-[#0F1624] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm text-white placeholder-slate-500 transition-all"
+        />
+      </div>
+    </section>
+
+    <!-- ==================== GRADE DE CARDS ==================== -->
+    <section aria-live="polite">
+      <div
+        id="cardsGrid"
+        class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"
+      >
+        <!-- Cards renderizados dinamicamente via JavaScript -->
+      </div>
+
+      <!-- Estado vazio (busca sem resultado ou lista vazia) -->
+      <div
+        id="emptyState"
+        class="hidden text-center py-16 px-4 bg-[#0F1624]/60 border border-dashed border-[#1E293B] rounded-2xl"
+      >
+        <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-slate-800/80 flex items-center justify-center text-slate-400">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <h3 data-i18n="emptyTitle" class="text-base font-semibold text-white">Nenhum atalho encontrado</h3>
+        <p data-i18n="emptySubtitle" class="text-sm text-slate-400 mt-1 max-w-md mx-auto">
+          Tente limpar a busca, trocar de aba ou adicione um novo link acima.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé com apoio Ko-fi -->
+  <footer class="border-t border-[#1E293B]/60 py-7 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
+      <!-- Banner de agradecimento / apoio no Ko-fi -->
+      <div class="bg-[#0F1624] border border-[#1E293B] rounded-2xl p-4 sm:px-5 sm:py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#FF5E5B]/15 border border-[#FF5E5B]/25 flex items-center justify-center text-[#FF8582] shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+              <line x1="6" y1="1" x2="6" y2="4" />
+              <line x1="10" y1="1" x2="10" y2="4" />
+              <line x1="14" y1="1" x2="14" y2="4" />
+            </svg>
+          </div>
+          <div>
+            <p data-i18n="supportBannerTitle" class="text-sm font-semibold text-white">
+              Essa ferramenta te ajudou?
+            </p>
+            <p data-i18n="supportBannerText" class="text-xs text-slate-400 mt-0.5">
+              Se quiser agradecer pela solução e apoiar o criador, considere enviar uma contribuição no Ko-fi.
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="https://ko-fi.com/victorlemes"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5E5B] hover:bg-[#ff4743] active:scale-[0.98] text-xs sm:text-sm font-semibold text-white shadow-lg shadow-[#FF5E5B]/20 transition-all whitespace-nowrap shrink-0"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span data-i18n="supportCta">Apoiar no Ko-fi</span>
+        </a>
+      </div>
+
+      <!-- Linha inferior de informações -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span data-i18n="footerNote">Central PS5 — Salvo localmente no seu navegador.</span>
+        <span class="lg:hidden font-mono text-slate-400"><span data-i18n="currentIpLabel">IP atual</span>: <strong id="footerIpText" dir="ltr" class="text-slate-200">192.168.0.73</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: EDITAR / EXCLUIR ATALHO ==================== -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="w-full max-w-md bg-[#0F1624] border border-[#1E293B] rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#1E293B] flex items-center justify-between">
+        <h2 id="editModalTitle" data-i18n="editModalTitle" class="text-base font-bold text-white">Editar Atalho</h2>
+        <button id="closeEditModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Fechar modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="editLinkForm" class="p-5 space-y-4">
+        <input type="hidden" id="editLinkId" />
+
+        <div>
+          <label for="editNameInput" data-i18n="nameFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Nome
+          </label>
+          <input
+            id="editNameInput"
+            type="text"
+            required
+            class="w-full h-11 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm text-white"
+          />
+        </div>
+
+        <div>
+          <label for="editRawInput" data-i18n="linkFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Link ou Porta
+          </label>
+          <input
+            id="editRawInput"
+            type="text"
+            dir="ltr"
+            required
+            data-i18n-placeholder="editLinkPlaceholder"
+            placeholder="Ex: 8080, :9090 ou https://..."
+            class="w-full h-11 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm font-mono text-white"
+          />
+          <p id="editResolvedPreview" class="text-[11px] text-slate-400 mt-1.5 font-mono truncate"></p>
+        </div>
+
+        <div>
+          <span data-i18n="typeFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Tipo
+          </span>
+          <div class="grid grid-cols-3 p-1 rounded-xl bg-[#0A101D] border border-[#1E293B] h-11">
+            <button type="button" data-edit-cat="payloads" data-i18n="catPayloads" class="edit-cat-btn rounded-lg text-xs font-semibold transition-all cursor-pointer">Payloads</button>
+            <button type="button" data-edit-cat="lojas" data-i18n="catLojas" class="edit-cat-btn rounded-lg text-xs font-semibold transition-all cursor-pointer">Lojas</button>
+            <button type="button" data-edit-cat="apps" data-i18n="catApps" class="edit-cat-btn rounded-lg text-xs font-semibold transition-all cursor-pointer">Apps</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="editIconInput" data-i18n="editIconLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            URL do Ícone Personalizado (Opcional)
+          </label>
+          <input
+            id="editIconInput"
+            type="url"
+            dir="ltr"
+            placeholder="https://exemplo.com/icone.png"
+            class="w-full h-11 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm text-white placeholder-slate-500"
+          />
+        </div>
+
+        <!-- Confirmação inline de exclusão -->
+        <div id="deleteConfirmBox" class="hidden p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 space-y-2.5">
+          <p data-i18n="deleteConfirmText" class="text-xs text-red-200 font-medium">
+            Tem certeza que deseja excluir este atalho?
+          </p>
+          <div class="flex items-center gap-2">
+            <button
+              id="confirmDeleteBtn"
+              type="button"
+              data-i18n="confirmDeleteBtn"
+              class="flex-1 h-9 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-semibold text-white transition-colors cursor-pointer"
+            >
+              Sim, excluir
+            </button>
+            <button
+              id="cancelDeleteBtn"
+              type="button"
+              data-i18n="cancelBtn"
+              class="flex-1 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
+            >
+              Cancelar
+            </button>
+          </div>
+        </div>
+
+        <!-- Botões de ação do Modal de Edição -->
+        <div class="pt-2 flex items-center justify-between gap-2.5">
+          <button
+            id="triggerDeleteBtn"
+            type="button"
+            data-i18n="deleteBtn"
+            class="h-11 px-4 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-sm font-semibold text-red-400 transition-colors cursor-pointer"
+          >
+            Excluir
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="cancelEditBtn"
+              type="button"
+              data-i18n="cancelBtn"
+              class="h-11 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-200 transition-colors cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              data-i18n="saveBtn"
+              class="h-11 px-5 rounded-xl bg-blue-500 hover:bg-blue-600 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-colors cursor-pointer"
+            >
+              Salvar
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BACKUP (EXPORTAR / IMPORTAR / RESTAURAR) ==================== -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="w-full max-w-md bg-[#0F1624] border border-[#1E293B] rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#1E293B] flex items-center justify-between">
+        <h2 id="backupModalTitle" data-i18n="backupModalTitle" class="text-base font-bold text-white">Backup e Restauração</h2>
+        <button id="closeBackupModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Fechar modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p data-i18n="backupDesc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Seus links e o IP do PS5 ficam salvos neste aparelho. Faça backup em JSON para levar seus atalhos para outro celular ou PC.
+        </p>
+
+        <!-- Exportar / Copiar -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            id="exportJsonBtn"
+            type="button"
+            class="h-11 px-3 rounded-xl bg-blue-500 hover:bg-blue-600 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span data-i18n="downloadJsonBtn">Baixar JSON</span>
+          </button>
+
+          <button
+            id="copyJsonBtn"
+            type="button"
+            class="h-11 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-[#1E293B] text-xs sm:text-sm font-semibold text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span data-i18n="copyJsonBtn">Copiar JSON</span>
+          </button>
+        </div>
+
+        <!-- Importar arquivo JSON -->
+        <div class="pt-3 border-t border-[#1E293B] space-y-2">
+          <span data-i18n="importLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Importar arquivo de backup (.json)
+          </span>
+          <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+          <button
+            id="importJsonBtn"
+            type="button"
+            class="w-full h-11 px-4 rounded-xl bg-[#0A101D] hover:bg-slate-800/80 border border-dashed border-slate-600 text-xs sm:text-sm font-semibold text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-blue-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span data-i18n="selectJsonBtn">Selecionar arquivo JSON</span>
+          </button>
+        </div>
+
+        <!-- Restaurar exemplos iniciais -->
+        <div class="pt-3 border-t border-[#1E293B] space-y-2.5">
+          <div id="restoreConfirmBox" class="hidden p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5">
+            <p data-i18n="restoreConfirmText" class="text-xs text-amber-200 font-medium">
+              Isso vai substituir seus atalhos atuais pelos 9 exemplos iniciais. Deseja continuar?
+            </p>
+            <div class="flex items-center gap-2">
+              <button
+                id="confirmRestoreBtn"
+                type="button"
+                data-i18n="confirmRestoreBtn"
+                class="flex-1 h-9 rounded-lg bg-amber-500 hover:bg-amber-600 text-xs font-semibold text-slate-950 transition-colors cursor-pointer"
+              >
+                Sim, restaurar
+              </button>
+              <button
+                id="cancelRestoreBtn"
+                type="button"
+                data-i18n="cancelBtn"
+                class="flex-1 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
+              >
+                Cancelar
+              </button>
+            </div>
+          </div>
+
+          <button
+            id="triggerRestoreBtn"
+            type="button"
+            data-i18n="restoreDefaultsBtn"
+            class="w-full h-10 px-4 rounded-xl bg-transparent hover:bg-slate-800/70 border border-[#1E293B] text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+          >
+            Restaurar 9 exemplos iniciais
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: INSTALAR COMO APP (PWA + TUTORIAL) ==================== -->
+  <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="w-full max-w-md bg-[#0F1624] border border-[#1E293B] rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#1E293B] flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center text-blue-400 shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="7" x2="12" y2="14"></line>
+              <polyline points="9 11 12 14 15 11"></polyline>
+            </svg>
+          </div>
+          <h2 id="installModalTitle" data-i18n="installModalTitle" class="text-base font-bold text-white">Instalar como App</h2>
+        </div>
+        <button id="closeInstallModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Fechar modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p data-i18n="installModalDesc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Adicione a Central PS5 à tela inicial para abrir em tela cheia como um aplicativo nativo, com acesso rápido no celular ou PC.
+        </p>
+
+        <!-- Botão de instalação direta (aparece quando o navegador libera o prompt nativo) -->
+        <div id="installNativeBanner" class="hidden p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 space-y-2.5">
+          <p data-i18n="installNativeReady" class="text-xs text-blue-200 font-medium">
+            Seu navegador suporta instalação direta com um clique:
+          </p>
+          <button
+            id="installNativeTriggerBtn"
+            type="button"
+            data-i18n="installNowBtn"
+            class="w-full h-10 rounded-xl bg-blue-500 hover:bg-blue-600 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-colors cursor-pointer"
+          >
+            Instalar agora
+          </button>
+        </div>
+
+        <!-- Abas de tutorial por dispositivo / navegador -->
+        <div class="grid grid-cols-3 p-1 rounded-xl bg-[#0A101D] border border-[#1E293B]" role="tablist">
+          <button type="button" data-install-tab="android" class="install-tab-btn h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-[#1E293B] text-white">
+            Android
+          </button>
+          <button type="button" data-install-tab="ios" class="install-tab-btn h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200">
+            iPhone / iPad
+          </button>
+          <button type="button" data-install-tab="desktop" class="install-tab-btn h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200">
+            PC
+          </button>
+        </div>
+
+        <!-- Painel Android (Chrome / Edge / Brave / Firefox) -->
+        <div id="installPanel-android" class="install-panel bg-[#0A101D] border border-[#1E293B] rounded-xl p-4 space-y-3 text-xs sm:text-sm text-slate-300">
+          <p data-i18n="installAndroidTitle" class="text-xs font-bold uppercase tracking-wider text-blue-400">Chrome, Edge, Brave ou Firefox</p>
+          <ol class="space-y-2.5">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span data-i18n="installAndroidStep1">Toque no menu de três pontos (⋮) no canto superior direito do navegador.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span data-i18n="installAndroidStep2">Escolha “Instalar app” ou “Adicionar à tela inicial”.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span data-i18n="installAndroidStep3">Confirme tocando em “Instalar” ou “Adicionar”.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Painel iOS (Safari) -->
+        <div id="installPanel-ios" class="install-panel hidden bg-[#0A101D] border border-[#1E293B] rounded-xl p-4 space-y-3 text-xs sm:text-sm text-slate-300">
+          <p data-i18n="installIosTitle" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Safari no iOS / iPadOS</p>
+          <ol class="space-y-2.5">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span data-i18n="installIosStep1">Abra este site no Safari e toque no botão Compartilhar (quadrado com seta para cima) na barra inferior.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span data-i18n="installIosStep2">Role as opções e toque em “Adicionar à Tela de Início”.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span data-i18n="installIosStep3">Toque em “Adicionar” no canto superior direito.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Painel PC (Chrome / Edge) -->
+        <div id="installPanel-desktop" class="install-panel hidden bg-[#0A101D] border border-[#1E293B] rounded-xl p-4 space-y-3 text-xs sm:text-sm text-slate-300">
+          <p data-i18n="installDesktopTitle" class="text-xs font-bold uppercase tracking-wider text-pink-400">Chrome, Edge ou Brave no PC</p>
+          <ol class="space-y-2.5">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span data-i18n="installDesktopStep1">Clique no ícone de instalar na barra de endereço (lado direito) ou abra o menu (⋮).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span data-i18n="installDesktopStep2">Acesse “Transmitir, salvar e compartilhar” → “Instalar página como app”.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span data-i18n="installDesktopStep3">Clique em “Instalar” para criar um atalho dedicado na área de trabalho.</span>
+            </li>
+          </ol>
+        </div>
+
+        <button
+          id="closeInstallFooterBtn"
+          type="button"
+          data-i18n="installGotItBtn"
+          class="w-full h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition-colors cursor-pointer"
+        >
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTAINER DE NOTIFICAÇÕES (TOAST) ==================== -->
+  <div id="toastContainer" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:end-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm sm:w-full"></div>
+
+  <!-- ==================== SCRIPT DA APLICAÇÃO ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Chaves do localStorage
+      const STORAGE_KEYS = {
+        IP: 'central_ps5_ip_v1',
+        LINKS: 'central_ps5_links_v1',
+        LANG: 'central_ps5_lang_v1',
+      };
+
+      // Dicionário Multi-Línguas (Português, Inglês, Espanhol, Árabe, Francês, Alemão, Russo e Italiano)
+      const TRANSLATIONS = {
+        pt: {
+          htmlLang: 'pt-BR',
+          dir: 'ltr',
+          pageTitle: 'Central PS5 — Painel de Atalhos',
+          backupBtn: 'Backup',
+          installAppBtn: 'Instalar App',
+          installModalTitle: 'Instalar como App',
+          installModalDesc: 'Adicione a Central PS5 à tela inicial para abrir em tela cheia como um aplicativo nativo, com acesso rápido no celular ou PC.',
+          installNativeReady: 'Seu navegador suporta instalação direta com um clique:',
+          installNowBtn: 'Instalar agora',
+          installAndroidTitle: 'Chrome, Edge, Brave ou Firefox',
+          installAndroidStep1: 'Toque no menu de três pontos (⋮) no canto superior direito do navegador.',
+          installAndroidStep2: 'Escolha “Instalar app” ou “Adicionar à tela inicial”.',
+          installAndroidStep3: 'Confirme tocando em “Instalar” ou “Adicionar”.',
+          installIosTitle: 'Safari no iOS / iPadOS',
+          installIosStep1: 'Abra este site no Safari e toque no botão Compartilhar (quadrado com seta para cima) na barra inferior.',
+          installIosStep2: 'Role as opções e toque em “Adicionar à Tela de Início”.',
+          installIosStep3: 'Toque em “Adicionar” no canto superior direito.',
+          installDesktopTitle: 'Chrome, Edge ou Brave no PC',
+          installDesktopStep1: 'Clique no ícone de instalar na barra de endereço (lado direito) ou abra o menu (⋮).',
+          installDesktopStep2: 'Acesse “Transmitir, salvar e compartilhar” → “Instalar página como app”.',
+          installDesktopStep3: 'Clique em “Instalar” para criar um atalho dedicado na área de trabalho.',
+          installGotItBtn: 'Entendi',
+          toastAppInstalled: 'Central PS5 instalada como app com sucesso!',
+          supportBtn: 'Apoiar',
+          supportBannerTitle: 'Essa ferramenta te ajudou?',
+          supportBannerText: 'Se quiser agradecer pela solução e apoiar o criador, considere enviar uma contribuição no Ko-fi.',
+          supportCta: 'Apoiar no Ko-fi',
+          linksSavedSingular: '1 link salvo',
+          linksSavedPlural: '{n} links salvos',
+          heroTitle: 'Todos os seus links, num só lugar',
+          heroSubtitle: 'Payloads, lojas e apps. Configure o IP do seu PS5, cole um link ou apenas o número da porta e ele vira um atalho no painel.',
+          ipLabel: 'IP Local do seu PS5',
+          ipAutoBadge: 'Atualização automática',
+          ipHelp: 'Ao alterar o IP, todos os atalhos locais (ou por porta) são atualizados automaticamente.',
+          saveIpBtn: 'Salvar IP',
+          linkFieldLabel: 'Link ou Porta',
+          linkFieldPlaceholder: 'Ex: 8080, :9090 ou https://superpsx.com',
+          editLinkPlaceholder: 'Ex: 8080, :9090 ou https://...',
+          nameFieldLabel: 'Nome',
+          optionalPlaceholder: 'Opcional',
+          typeFieldLabel: 'Tipo',
+          catPayloads: 'Payloads',
+          catLojas: 'Lojas',
+          catApps: 'Apps',
+          catBadgePayloads: 'PAYLOADS',
+          catBadgeLojas: 'LOJAS',
+          catBadgeApps: 'APPS',
+          addBtn: 'Adicionar',
+          hintTipPrefix: 'Dica: digite só a porta (ex:',
+          hintTipSuffix: ') para vincular ao IP do PS5.',
+          hintTagLocal: 'IP DO PS5',
+          hintTagExternal: 'EXTERNO',
+          hintWillOpen: 'Vai abrir:',
+          toggleIconShow: '+ Ícone personalizado (opcional)',
+          toggleIconHide: '− Ocultar campo de ícone',
+          customIconLabel: 'URL da Imagem do Ícone (Opcional)',
+          customIconPlaceholder: 'https://exemplo.com/icone.png — deixe vazio para usar o favicon ou ícone da categoria',
+          filterAll: 'Todos',
+          searchPlaceholder: 'Buscar...',
+          emptyTitle: 'Nenhum atalho encontrado',
+          emptySubtitle: 'Tente limpar a busca, trocar de aba ou adicione um novo link acima.',
+          footerNote: 'Central PS5 — Salvo localmente no seu navegador.',
+          currentIpLabel: 'IP atual',
+          localTag: 'Local',
+          editModalTitle: 'Editar Atalho',
+          editIconLabel: 'URL do Ícone Personalizado (Opcional)',
+          editDestination: 'Destino:',
+          deleteConfirmText: 'Tem certeza que deseja excluir este atalho?',
+          confirmDeleteBtn: 'Sim, excluir',
+          deleteBtn: 'Excluir',
+          cancelBtn: 'Cancelar',
+          saveBtn: 'Salvar',
+          backupModalTitle: 'Backup e Restauração',
+          backupDesc: 'Seus links e o IP do PS5 ficam salvos neste aparelho. Faça backup em JSON para levar seus atalhos para outro celular ou PC.',
+          downloadJsonBtn: 'Baixar JSON',
+          copyJsonBtn: 'Copiar JSON',
+          importLabel: 'Importar arquivo de backup (.json)',
+          selectJsonBtn: 'Selecionar arquivo JSON',
+          restoreConfirmText: 'Isso vai substituir seus atalhos atuais pelos 9 exemplos iniciais. Deseja continuar?',
+          confirmRestoreBtn: 'Sim, restaurar',
+          restoreDefaultsBtn: 'Restaurar 9 exemplos iniciais',
+          autoServiceName: 'Serviço PS5',
+          autoShortcutName: 'Atalho PS5',
+          autoNewShortcut: 'Novo Atalho',
+          toastSaveError: 'Não foi possível salvar no navegador.',
+          toastInvalidIp: 'Digite um endereço IP válido (ex: 192.168.0.73).',
+          toastIpUpdated: 'IP atualizado para {ip}. Atalhos locais sincronizados!',
+          toastMissingLink: 'Informe um link ou número de porta.',
+          toastLinkAdded: '"{name}" adicionado ao painel!',
+          toastLinkEmpty: 'O link ou porta não pode ficar vazio.',
+          toastLinkUpdated: 'Atalho atualizado com sucesso!',
+          toastLinkRemoved: 'Atalho removido.',
+          toastJsonExported: 'Arquivo JSON exportado!',
+          toastExportError: 'Erro ao exportar arquivo.',
+          toastJsonCopied: 'JSON de backup copiado!',
+          toastCopyError: 'Não foi possível copiar o JSON.',
+          toastJsonImported: '{n} atalhos importados com sucesso!',
+          toastJsonInvalid: 'Arquivo JSON inválido. Verifique o arquivo selecionado.',
+          toastRestored: 'Os 9 exemplos iniciais foram restaurados!',
+        },
+        en: {
+          htmlLang: 'en',
+          dir: 'ltr',
+          pageTitle: 'Central PS5 — Shortcuts Dashboard',
+          backupBtn: 'Backup',
+          installAppBtn: 'Install App',
+          installModalTitle: 'Install as App',
+          installModalDesc: 'Add Central PS5 to your home screen to launch it full-screen like a native app on mobile or desktop.',
+          installNativeReady: 'Your browser supports instant one-click installation:',
+          installNowBtn: 'Install now',
+          installAndroidTitle: 'Chrome, Edge, Brave or Firefox',
+          installAndroidStep1: 'Tap the three-dot menu (⋮) in the top-right corner of your browser.',
+          installAndroidStep2: 'Select “Install app” or “Add to Home screen”.',
+          installAndroidStep3: 'Confirm by tapping “Install” or “Add”.',
+          installIosTitle: 'Safari on iOS / iPadOS',
+          installIosStep1: 'Open this site in Safari and tap the Share button (square with an upward arrow) at the bottom.',
+          installIosStep2: 'Scroll down and tap “Add to Home Screen”.',
+          installIosStep3: 'Tap “Add” in the top-right corner.',
+          installDesktopTitle: 'Chrome, Edge or Brave on PC',
+          installDesktopStep1: 'Click the install icon in the address bar (right side) or open the browser menu (⋮).',
+          installDesktopStep2: 'Go to “Cast, save, and share” → “Install page as app”.',
+          installDesktopStep3: 'Click “Install” to create a dedicated desktop shortcut.',
+          installGotItBtn: 'Got it',
+          toastAppInstalled: 'Central PS5 installed as an app!',
+          supportBtn: 'Support',
+          supportBannerTitle: 'Did this tool help you?',
+          supportBannerText: 'If you would like to say thanks for this solution and support the creator, consider buying a coffee on Ko-fi.',
+          supportCta: 'Support on Ko-fi',
+          linksSavedSingular: '1 saved link',
+          linksSavedPlural: '{n} saved links',
+          heroTitle: 'All your links, in one place',
+          heroSubtitle: 'Payloads, stores, and apps. Set your PS5 IP, paste a URL or just a port number, and turn it into a quick shortcut.',
+          ipLabel: 'Your PS5 Local IP',
+          ipAutoBadge: 'Auto-sync',
+          ipHelp: 'When you update the IP, all local shortcuts (or port-based links) update automatically.',
+          saveIpBtn: 'Save IP',
+          linkFieldLabel: 'Link or Port',
+          linkFieldPlaceholder: 'e.g. 8080, :9090 or https://superpsx.com',
+          editLinkPlaceholder: 'e.g. 8080, :9090 or https://...',
+          nameFieldLabel: 'Name',
+          optionalPlaceholder: 'Optional',
+          typeFieldLabel: 'Type',
+          catPayloads: 'Payloads',
+          catLojas: 'Stores',
+          catApps: 'Apps',
+          catBadgePayloads: 'PAYLOADS',
+          catBadgeLojas: 'STORES',
+          catBadgeApps: 'APPS',
+          addBtn: 'Add',
+          hintTipPrefix: 'Tip: enter just the port (e.g.',
+          hintTipSuffix: ') to bind it to your PS5 IP.',
+          hintTagLocal: 'PS5 IP',
+          hintTagExternal: 'EXTERNAL',
+          hintWillOpen: 'Opens:',
+          toggleIconShow: '+ Custom icon (optional)',
+          toggleIconHide: '− Hide icon field',
+          customIconLabel: 'Custom Icon Image URL (Optional)',
+          customIconPlaceholder: 'https://example.com/icon.png — leave blank for favicon or category icon',
+          filterAll: 'All',
+          searchPlaceholder: 'Search...',
+          emptyTitle: 'No shortcuts found',
+          emptySubtitle: 'Try clearing the search, switching tabs, or adding a new link above.',
+          footerNote: 'Central PS5 — Stored locally in your browser.',
+          currentIpLabel: 'Current IP',
+          localTag: 'Local',
+          editModalTitle: 'Edit Shortcut',
+          editIconLabel: 'Custom Icon URL (Optional)',
+          editDestination: 'Target:',
+          deleteConfirmText: 'Are you sure you want to delete this shortcut?',
+          confirmDeleteBtn: 'Yes, delete',
+          deleteBtn: 'Delete',
+          cancelBtn: 'Cancel',
+          saveBtn: 'Save',
+          backupModalTitle: 'Backup & Restore',
+          backupDesc: 'Your links and PS5 IP are saved on this device. Export a JSON backup to transfer your shortcuts to another phone or PC.',
+          downloadJsonBtn: 'Download JSON',
+          copyJsonBtn: 'Copy JSON',
+          importLabel: 'Import backup file (.json)',
+          selectJsonBtn: 'Choose JSON file',
+          restoreConfirmText: 'This will replace your current shortcuts with the 9 default examples. Continue?',
+          confirmRestoreBtn: 'Yes, restore',
+          restoreDefaultsBtn: 'Restore 9 default examples',
+          autoServiceName: 'PS5 Service',
+          autoShortcutName: 'PS5 Shortcut',
+          autoNewShortcut: 'New Shortcut',
+          toastSaveError: 'Could not save to browser storage.',
+          toastInvalidIp: 'Enter a valid IP address (e.g. 192.168.0.73).',
+          toastIpUpdated: 'IP updated to {ip}. Local shortcuts synced!',
+          toastMissingLink: 'Please enter a link or port number.',
+          toastLinkAdded: '"{name}" added to your dashboard!',
+          toastLinkEmpty: 'Link or port cannot be empty.',
+          toastLinkUpdated: 'Shortcut updated successfully!',
+          toastLinkRemoved: 'Shortcut removed.',
+          toastJsonExported: 'JSON backup downloaded!',
+          toastExportError: 'Failed to export file.',
+          toastJsonCopied: 'Backup JSON copied!',
+          toastCopyError: 'Could not copy JSON.',
+          toastJsonImported: '{n} shortcuts imported successfully!',
+          toastJsonInvalid: 'Invalid JSON file. Please check the selected file.',
+          toastRestored: 'The 9 default examples have been restored!',
+        },
+        es: {
+          htmlLang: 'es',
+          dir: 'ltr',
+          pageTitle: 'Central PS5 — Panel de Accesos',
+          backupBtn: 'Respaldo',
+          installAppBtn: 'Instalar App',
+          installModalTitle: 'Instalar como App',
+          installModalDesc: 'Añade Central PS5 a tu pantalla de inicio para abrirla en pantalla completa como una app nativa en tu móvil o PC.',
+          installNativeReady: 'Tu navegador permite la instalación directa con un clic:',
+          installNowBtn: 'Instalar ahora',
+          installAndroidTitle: 'Chrome, Edge, Brave o Firefox',
+          installAndroidStep1: 'Toca el menú de tres puntos (⋮) en la esquina superior derecha del navegador.',
+          installAndroidStep2: 'Selecciona “Instalar aplicación” o “Añadir a la pantalla de inicio”.',
+          installAndroidStep3: 'Confirma tocando “Instalar” o “Añadir”.',
+          installIosTitle: 'Safari en iOS / iPadOS',
+          installIosStep1: 'Abre este sitio en Safari y toca el botón Compartir (cuadrado con flecha hacia arriba) abajo.',
+          installIosStep2: 'Desliza y toca “Añadir a pantalla de inicio”.',
+          installIosStep3: 'Toca “Añadir” en la esquina superior derecha.',
+          installDesktopTitle: 'Chrome, Edge o Brave en PC',
+          installDesktopStep1: 'Haz clic en el icono de instalar en la barra de direcciones (lado derecho) o abre el menú (⋮).',
+          installDesktopStep2: 'Ve a “Enviar, guardar y compartir” → “Instalar página como aplicación”.',
+          installDesktopStep3: 'Haz clic en “Instalar” para crear un acceso directo en el escritorio.',
+          installGotItBtn: 'Entendido',
+          toastAppInstalled: '¡Central PS5 instalada como app con éxito!',
+          supportBtn: 'Apoyar',
+          supportBannerTitle: '¿Te fue útil esta herramienta?',
+          supportBannerText: 'Si quieres agradecer por esta solución y apoyar al creador, considera invitar un café en Ko-fi.',
+          supportCta: 'Apoyar en Ko-fi',
+          linksSavedSingular: '1 enlace guardado',
+          linksSavedPlural: '{n} enlaces guardados',
+          heroTitle: 'Todos tus enlaces, en un solo lugar',
+          heroSubtitle: 'Payloads, tiendas y apps. Configura la IP de tu PS5, pega un enlace o solo el número de puerto y se convierte en un acceso directo.',
+          ipLabel: 'IP Local de tu PS5',
+          ipAutoBadge: 'Actualización automática',
+          ipHelp: 'Al cambiar la IP, todos los accesos locales (o por puerto) se actualizan automáticamente.',
+          saveIpBtn: 'Guardar IP',
+          linkFieldLabel: 'Enlace o Puerto',
+          linkFieldPlaceholder: 'Ej: 8080, :9090 o https://superpsx.com',
+          editLinkPlaceholder: 'Ej: 8080, :9090 o https://...',
+          nameFieldLabel: 'Nombre',
+          optionalPlaceholder: 'Opcional',
+          typeFieldLabel: 'Tipo',
+          catPayloads: 'Payloads',
+          catLojas: 'Tiendas',
+          catApps: 'Apps',
+          catBadgePayloads: 'PAYLOADS',
+          catBadgeLojas: 'TIENDAS',
+          catBadgeApps: 'APPS',
+          addBtn: 'Añadir',
+          hintTipPrefix: 'Consejo: escribe solo el puerto (ej:',
+          hintTipSuffix: ') para vincularlo a la IP del PS5.',
+          hintTagLocal: 'IP DEL PS5',
+          hintTagExternal: 'EXTERNO',
+          hintWillOpen: 'Abrirá:',
+          toggleIconShow: '+ Ícono personalizado (opcional)',
+          toggleIconHide: '− Ocultar campo de ícono',
+          customIconLabel: 'URL de la Imagen del Ícono (Opcional)',
+          customIconPlaceholder: 'https://ejemplo.com/icono.png — déjalo vacío para usar el favicon o ícono de categoría',
+          filterAll: 'Todos',
+          searchPlaceholder: 'Buscar...',
+          emptyTitle: 'No se encontraron accesos',
+          emptySubtitle: 'Intenta limpiar la búsqueda, cambiar de pestaña o añadir un nuevo enlace arriba.',
+          footerNote: 'Central PS5 — Guardado localmente en tu navegador.',
+          currentIpLabel: 'IP actual',
+          localTag: 'Local',
+          editModalTitle: 'Editar Acceso',
+          editIconLabel: 'URL del Ícono Personalizado (Opcional)',
+          editDestination: 'Destino:',
+          deleteConfirmText: '¿Seguro que deseas eliminar este acceso?',
+          confirmDeleteBtn: 'Sí, eliminar',
+          deleteBtn: 'Eliminar',
+          cancelBtn: 'Cancelar',
+          saveBtn: 'Guardar',
+          backupModalTitle: 'Respaldo y Restauración',
+          backupDesc: 'Tus enlaces y la IP del PS5 se guardan en este dispositivo. Exporta un respaldo en JSON para llevar tus accesos a otro móvil o PC.',
+          downloadJsonBtn: 'Descargar JSON',
+          copyJsonBtn: 'Copiar JSON',
+          importLabel: 'Importar archivo de respaldo (.json)',
+          selectJsonBtn: 'Seleccionar archivo JSON',
+          restoreConfirmText: 'Esto reemplazará tus accesos actuales por los 9 ejemplos iniciales. ¿Continuar?',
+          confirmRestoreBtn: 'Sí, restaurar',
+          restoreDefaultsBtn: 'Restaurar 9 ejemplos iniciales',
+          autoServiceName: 'Servicio PS5',
+          autoShortcutName: 'Acceso PS5',
+          autoNewShortcut: 'Nuevo Acceso',
+          toastSaveError: 'No se pudo guardar en el navegador.',
+          toastInvalidIp: 'Ingresa una dirección IP válida (ej: 192.168.0.73).',
+          toastIpUpdated: 'IP actualizada a {ip}. ¡Accesos locales sincronizados!',
+          toastMissingLink: 'Ingresa un enlace o número de puerto.',
+          toastLinkAdded: '¡"{name}" añadido al panel!',
+          toastLinkEmpty: 'El enlace o puerto no puede estar vacío.',
+          toastLinkUpdated: '¡Acceso actualizado con éxito!',
+          toastLinkRemoved: 'Acceso eliminado.',
+          toastJsonExported: '¡Archivo JSON exportado!',
+          toastExportError: 'Error al exportar el archivo.',
+          toastJsonCopied: '¡JSON de respaldo copiado!',
+          toastCopyError: 'No se pudo copiar el JSON.',
+          toastJsonImported: '¡{n} accesos importados con éxito!',
+          toastJsonInvalid: 'Archivo JSON inválido. Verifica el archivo seleccionado.',
+          toastRestored: '¡Se restauraron los 9 ejemplos iniciales!',
+        },
+        ar: {
+          htmlLang: 'ar',
+          dir: 'rtl',
+          pageTitle: 'Central PS5 — لوحة الاختصارات',
+          backupBtn: 'نسخ احتياطي',
+          installAppBtn: 'تثبيت التطبيق',
+          installModalTitle: 'تثبيت كتطبيق',
+          installModalDesc: 'أضف Central PS5 إلى الشاشة الرئيسية لفتحه بملء الشاشة كتطبيق أصلي على الهاتف أو الكمبيوتر.',
+          installNativeReady: 'متصفحك يدعم التثبيت المباشر بنقرة واحدة:',
+          installNowBtn: 'تثبيت الآن',
+          installAndroidTitle: 'Chrome أو Edge أو Brave أو Firefox',
+          installAndroidStep1: 'اضغط على قائمة النقاط الثلاث (⋮) في أعلى المتصفح.',
+          installAndroidStep2: 'اختر «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».',
+          installAndroidStep3: 'أكّد بالضغط على «تثبيت» أو «إضافة».',
+          installIosTitle: 'Safari على iPhone / iPad',
+          installIosStep1: 'افتح الموقع في Safari واضغط على زر المشاركة (مربع بداخله سهم للأعلى) في الأسفل.',
+          installIosStep2: 'مرّر للأسفل واختر «إضافة إلى الصفحة الرئيسية».',
+          installIosStep3: 'اضغط على «إضافة» في الزاوية العلوية.',
+          installDesktopTitle: 'Chrome أو Edge أو Brave على الكمبيوتر',
+          installDesktopStep1: 'اضغط على أيقونة التثبيت في شريط العنوان أو افتح القائمة (⋮).',
+          installDesktopStep2: 'اختر «حفظ ومشاركة» ← «تثبيت الصفحة كتطبيق».',
+          installDesktopStep3: 'اضغط على «تثبيت» لإنشاء اختصار مخصص على سطح المكتب.',
+          installGotItBtn: 'فهمت',
+          toastAppInstalled: 'تم تثبيت Central PS5 كتطبيق بنجاح!',
+          supportBtn: 'دعم',
+          supportBannerTitle: 'هل أفادتك هذه الأداة؟',
+          supportBannerText: 'إذا أردت شكر المطور على هذه الأداة ودعم المشروع، يمكنك تقديم مساهمة بسيطة عبر Ko-fi.',
+          supportCta: 'ادعم عبر Ko-fi',
+          linksSavedSingular: 'رابط واحد محفوظ',
+          linksSavedPlural: '{n} روابط محفوظة',
+          heroTitle: 'جميع روابطك في مكان واحد',
+          heroSubtitle: 'بايلودات، متاجر وتطبيقات. أدخل عنوان IP الخاص بجهاز PS5، والصق أي رابط أو رقم منفذ فقط ليتحول إلى اختصار سريع.',
+          ipLabel: 'عنوان IP المحلي لجهاز PS5',
+          ipAutoBadge: 'تحديث تلقائي',
+          ipHelp: 'عند تغيير عنوان IP، يتم تحديث جميع الاختصارات المحلية (أو المرتبطة بالمنفذ) تلقائياً.',
+          saveIpBtn: 'حفظ IP',
+          linkFieldLabel: 'الرابط أو المنفذ',
+          linkFieldPlaceholder: 'مثال: 8080 أو :9090 أو https://superpsx.com',
+          editLinkPlaceholder: 'مثال: 8080 أو :9090 أو https://...',
+          nameFieldLabel: 'الاسم',
+          optionalPlaceholder: 'اختياري',
+          typeFieldLabel: 'النوع',
+          catPayloads: 'بايلودات',
+          catLojas: 'متاجر',
+          catApps: 'تطبيقات',
+          catBadgePayloads: 'بايلودات',
+          catBadgeLojas: 'متاجر',
+          catBadgeApps: 'تطبيقات',
+          addBtn: 'إضافة',
+          hintTipPrefix: 'نصيحة: اكتب رقم المنفذ فقط (مثال:',
+          hintTipSuffix: ') لربطه بعنوان IP الخاص بجهاز PS5.',
+          hintTagLocal: 'IP الجهاز',
+          hintTagExternal: 'خارجي',
+          hintWillOpen: 'سيفتح:',
+          toggleIconShow: '+ أيقونة مخصصة (اختياري)',
+          toggleIconHide: '− إخفاء حقل الأيقونة',
+          customIconLabel: 'رابط صورة الأيقونة المخصصة (اختياري)',
+          customIconPlaceholder: 'https://example.com/icon.png — اتركه فارغاً لاستخدام أيقونة الموقع أو القسم',
+          filterAll: 'الكل',
+          searchPlaceholder: 'بحث...',
+          emptyTitle: 'لم يتم العثور على اختصارات',
+          emptySubtitle: 'حاول مسح البحث أو تبديل القسم أو إضافة رابط جديد بالأعلى.',
+          footerNote: 'Central PS5 — يتم الحفظ محلياً في متصفحك.',
+          currentIpLabel: 'الـ IP الحالي',
+          localTag: 'محلي',
+          editModalTitle: 'تعديل الاختصار',
+          editIconLabel: 'رابط الأيقونة المخصصة (اختياري)',
+          editDestination: 'الوجهة:',
+          deleteConfirmText: 'هل أنت متأكد من رغبتك في حذف هذا الاختصار؟',
+          confirmDeleteBtn: 'نعم، احذف',
+          deleteBtn: 'حذف',
+          cancelBtn: 'إلغاء',
+          saveBtn: 'حفظ',
+          backupModalTitle: 'النسخ الاحتياطي والاستعادة',
+          backupDesc: 'يتم حفظ روابطك وعنوان IP الخاص بجهاز PS5 على هذا الجهاز. قم بتصدير نسخة JSON لنقل اختصاراتك إلى هاتف أو كمبيوتر آخر.',
+          downloadJsonBtn: 'تحميل JSON',
+          copyJsonBtn: 'نسخ JSON',
+          importLabel: 'استيراد ملف نسخ احتياطي (.json)',
+          selectJsonBtn: 'اختر ملف JSON',
+          restoreConfirmText: 'سيؤدي هذا إلى استبدال اختصاراتك الحالية بالأمثلة التسعة الافتراضية. هل تريد المتابعة؟',
+          confirmRestoreBtn: 'نعم، استعادة',
+          restoreDefaultsBtn: 'استعادة الأمثلة التسعة الافتراضية',
+          autoServiceName: 'خدمة PS5',
+          autoShortcutName: 'اختصار PS5',
+          autoNewShortcut: 'اختصار جديد',
+          toastSaveError: 'تعذر الحفظ في المتصفح.',
+          toastInvalidIp: 'أدخل عنوان IP صالح (مثال: 192.168.0.73).',
+          toastIpUpdated: 'تم تحديث IP إلى {ip}. تمت مزامنة الاختصارات المحلية!',
+          toastMissingLink: 'يرجى إدخال رابط أو رقم منفذ.',
+          toastLinkAdded: 'تمت إضافة "{name}" إلى اللوحة!',
+          toastLinkEmpty: 'لا يمكن أن يكون الرابط أو المنفذ فارغاً.',
+          toastLinkUpdated: 'تم تحديث الاختصار بنجاح!',
+          toastLinkRemoved: 'تم حذف الاختصار.',
+          toastJsonExported: 'تم تصدير ملف JSON بنجاح!',
+          toastExportError: 'فشل تصدير الملف.',
+          toastJsonCopied: 'تم نسخ بيانات JSON الاحتياطية!',
+          toastCopyError: 'تعذر نسخ JSON.',
+          toastJsonImported: 'تم استيراد {n} اختصارات بنجاح!',
+          toastJsonInvalid: 'ملف JSON غير صالح. يرجى التحقق من الملف المختار.',
+          toastRestored: 'تمت استعادة الأمثلة التسعة الافتراضية!',
+        },
+        fr: {
+          htmlLang: 'fr',
+          dir: 'ltr',
+          pageTitle: 'Central PS5 — Tableau de Raccourcis',
+          backupBtn: 'Sauvegarde',
+          installAppBtn: 'Installer l’app',
+          installModalTitle: 'Installer comme application',
+          installModalDesc: 'Ajoutez Central PS5 à votre écran d’accueil pour l’ouvrir en plein écran comme une vraie application sur mobile ou PC.',
+          installNativeReady: 'Votre navigateur prend en charge l’installation directe en un clic :',
+          installNowBtn: 'Installer maintenant',
+          installAndroidTitle: 'Chrome, Edge, Brave ou Firefox',
+          installAndroidStep1: 'Appuyez sur le menu à trois points (⋮) en haut à droite du navigateur.',
+          installAndroidStep2: 'Sélectionnez « Installer l’application » ou « Ajouter à l’écran d’accueil ».',
+          installAndroidStep3: 'Confirmez en appuyant sur « Installer » ou « Ajouter ».',
+          installIosTitle: 'Safari sur iOS / iPadOS',
+          installIosStep1: 'Ouvrez ce site dans Safari et touchez le bouton Partager (carré avec flèche vers le haut).',
+          installIosStep2: 'Faites défiler et appuyez sur « Sur l’écran d’accueil ».',
+          installIosStep3: 'Appuyez sur « Ajouter » en haut à droite.',
+          installDesktopTitle: 'Chrome, Edge ou Brave sur PC',
+          installDesktopStep1: 'Cliquez sur l’icône d’installation dans la barre d’adresse ou ouvrez le menu (⋮).',
+          installDesktopStep2: 'Allez dans « Caster, enregistrer et partager » → « Installer la page comme application ».',
+          installDesktopStep3: 'Cliquez sur « Installer » pour créer un raccourci dédié.',
+          installGotItBtn: 'Compris',
+          toastAppInstalled: 'Central PS5 installée comme application !',
+          supportBtn: 'Soutenir',
+          supportBannerTitle: 'Cet outil vous a aidé ?',
+          supportBannerText: 'Si vous souhaitez remercier le créateur pour cette solution, pensez à offrir un café sur Ko-fi.',
+          supportCta: 'Soutenir sur Ko-fi',
+          linksSavedSingular: '1 lien enregistré',
+          linksSavedPlural: '{n} liens enregistrés',
+          heroTitle: 'Tous vos liens, au même endroit',
+          heroSubtitle: 'Payloads, boutiques et apps. Configurez l’IP de votre PS5, collez un lien ou juste un numéro de port pour créer un raccourci.',
+          ipLabel: 'IP Locale de votre PS5',
+          ipAutoBadge: 'Synchro auto',
+          ipHelp: 'En modifiant l’IP, tous les raccourcis locaux (ou par port) se mettent à jour automatiquement.',
+          saveIpBtn: 'Enregistrer',
+          linkFieldLabel: 'Lien ou Port',
+          linkFieldPlaceholder: 'Ex : 8080, :9090 ou https://superpsx.com',
+          editLinkPlaceholder: 'Ex : 8080, :9090 ou https://...',
+          nameFieldLabel: 'Nom',
+          optionalPlaceholder: 'Optionnel',
+          typeFieldLabel: 'Type',
+          catPayloads: 'Payloads',
+          catLojas: 'Boutiques',
+          catApps: 'Apps',
+          catBadgePayloads: 'PAYLOADS',
+          catBadgeLojas: 'BOUTIQUES',
+          catBadgeApps: 'APPS',
+          addBtn: 'Ajouter',
+          hintTipPrefix: 'Astuce : saisissez juste le port (ex :',
+          hintTipSuffix: ') pour le lier à l’IP de la PS5.',
+          hintTagLocal: 'IP PS5',
+          hintTagExternal: 'EXTERNE',
+          hintWillOpen: 'Ouvrira :',
+          toggleIconShow: '+ Icône personnalisée (optionnel)',
+          toggleIconHide: '− Masquer le champ d’icône',
+          customIconLabel: 'URL de l’icône personnalisée (Optionnel)',
+          customIconPlaceholder: 'https://exemple.com/icone.png — laissez vide pour le favicon ou l’icône de catégorie',
+          filterAll: 'Tous',
+          searchPlaceholder: 'Rechercher...',
+          emptyTitle: 'Aucun raccourci trouvé',
+          emptySubtitle: 'Essayez d’effacer la recherche, de changer d’onglet ou d’ajouter un nouveau lien ci-dessus.',
+          footerNote: 'Central PS5 — Enregistré localement dans votre navigateur.',
+          currentIpLabel: 'IP actuelle',
+          localTag: 'Local',
+          editModalTitle: 'Modifier le raccourci',
+          editIconLabel: 'URL de l’icône personnalisée (Optionnel)',
+          editDestination: 'Destination :',
+          deleteConfirmText: 'Voulez-vous vraiment supprimer ce raccourci ?',
+          confirmDeleteBtn: 'Oui, supprimer',
+          deleteBtn: 'Supprimer',
+          cancelBtn: 'Annuler',
+          saveBtn: 'Enregistrer',
+          backupModalTitle: 'Sauvegarde et Restauration',
+          backupDesc: 'Vos liens et l’IP PS5 sont stockés sur cet appareil. Exportez un fichier JSON pour transférer vos raccourcis vers un autre appareil.',
+          downloadJsonBtn: 'Télécharger JSON',
+          copyJsonBtn: 'Copier JSON',
+          importLabel: 'Importer un fichier de sauvegarde (.json)',
+          selectJsonBtn: 'Choisir un fichier JSON',
+          restoreConfirmText: 'Cela remplacera vos raccourcis actuels par les 9 exemples par défaut. Continuer ?',
+          confirmRestoreBtn: 'Oui, restaurer',
+          restoreDefaultsBtn: 'Restaurer les 9 exemples par défaut',
+          autoServiceName: 'Service PS5',
+          autoShortcutName: 'Raccourci PS5',
+          autoNewShortcut: 'Nouveau Raccourci',
+          toastSaveError: 'Impossible d’enregistrer dans le navigateur.',
+          toastInvalidIp: 'Saisissez une adresse IP valide (ex : 192.168.0.73).',
+          toastIpUpdated: 'IP mise à jour vers {ip}. Raccourcis locaux synchronisés !',
+          toastMissingLink: 'Veuillez saisir un lien ou un numéro de port.',
+          toastLinkAdded: '« {name} » ajouté au tableau !',
+          toastLinkEmpty: 'Le lien ou le port ne peut pas être vide.',
+          toastLinkUpdated: 'Raccourci mis à jour avec succès !',
+          toastLinkRemoved: 'Raccourci supprimé.',
+          toastJsonExported: 'Sauvegarde JSON téléchargée !',
+          toastExportError: 'Erreur lors de l’exportation.',
+          toastJsonCopied: 'JSON de sauvegarde copié !',
+          toastCopyError: 'Impossible de copier le JSON.',
+          toastJsonImported: '{n} raccourcis importés avec succès !',
+          toastJsonInvalid: 'Fichier JSON invalide. Vérifiez le fichier sélectionné.',
+          toastRestored: 'Les 9 exemples par défaut ont été restaurés !',
+        },
+        de: {
+          htmlLang: 'de',
+          dir: 'ltr',
+          pageTitle: 'Central PS5 — Schnellzugriff-Dashboard',
+          backupBtn: 'Backup',
+          installAppBtn: 'App installieren',
+          installModalTitle: 'Als App installieren',
+          installModalDesc: 'Füge Central PS5 zum Startbildschirm hinzu, um es wie eine native App im Vollbild auf Smartphone oder PC zu öffnen.',
+          installNativeReady: 'Dein Browser unterstützt die direkte Installation mit einem Klick:',
+          installNowBtn: 'Jetzt installieren',
+          installAndroidTitle: 'Chrome, Edge, Brave oder Firefox',
+          installAndroidStep1: 'Tippe auf das Drei-Punkte-Menü (⋮) oben rechts im Browser.',
+          installAndroidStep2: 'Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.',
+          installAndroidStep3: 'Bestätige mit „Installieren“ oder „Hinzufügen“.',
+          installIosTitle: 'Safari auf iOS / iPadOS',
+          installIosStep1: 'Öffne diese Seite in Safari und tippe unten auf Teilen (Quadrat mit Pfeil nach oben).',
+          installIosStep2: 'Scrolle nach unten und tippe auf „Zum Home-Bildschirm“.',
+          installIosStep3: 'Tippe oben rechts auf „Hinzufügen“.',
+          installDesktopTitle: 'Chrome, Edge oder Brave am PC',
+          installDesktopStep1: 'Klicke auf das Installationssymbol in der Adressleiste oder öffne das Menü (⋮).',
+          installDesktopStep2: 'Wähle „Streamen, speichern und teilen“ → „Seite als App installieren“.',
+          installDesktopStep3: 'Klicke auf „Installieren“, um eine Desktop-Verknüpfung zu erstellen.',
+          installGotItBtn: 'Verstanden',
+          toastAppInstalled: 'Central PS5 wurde als App installiert!',
+          supportBtn: 'Spenden',
+          supportBannerTitle: 'Hat dir dieses Tool geholfen?',
+          supportBannerText: 'Wenn du dich für diese Lösung bedanken möchtest, unterstütze den Entwickler gerne auf Ko-fi.',
+          supportCta: 'Auf Ko-fi unterstützen',
+          linksSavedSingular: '1 Link gespeichert',
+          linksSavedPlural: '{n} Links gespeichert',
+          heroTitle: 'Alle deine Links an einem Ort',
+          heroSubtitle: 'Payloads, Stores und Apps. Gib deine PS5-IP ein, füge einen Link oder nur eine Portnummer ein – fertig ist deine Verknüpfung.',
+          ipLabel: 'Lokale IP deiner PS5',
+          ipAutoBadge: 'Auto-Sync',
+          ipHelp: 'Wenn du die IP änderst, werden alle lokalen Verknüpfungen (oder Port-Links) automatisch aktualisiert.',
+          saveIpBtn: 'IP speichern',
+          linkFieldLabel: 'Link oder Port',
+          linkFieldPlaceholder: 'z. B. 8080, :9090 oder https://superpsx.com',
+          editLinkPlaceholder: 'z. B. 8080, :9090 oder https://...',
+          nameFieldLabel: 'Name',
+          optionalPlaceholder: 'Optional',
+          typeFieldLabel: 'Typ',
+          catPayloads: 'Payloads',
+          catLojas: 'Stores',
+          catApps: 'Apps',
+          catBadgePayloads: 'PAYLOADS',
+          catBadgeLojas: 'STORES',
+          catBadgeApps: 'APPS',
+          addBtn: 'Hinzufügen',
+          hintTipPrefix: 'Tipp: Gib nur den Port ein (z. B.',
+          hintTipSuffix: '), um ihn mit der PS5-IP zu verknüpfen.',
+          hintTagLocal: 'PS5-IP',
+          hintTagExternal: 'EXTERN',
+          hintWillOpen: 'Öffnet:',
+          toggleIconShow: '+ Eigenes Icon (optional)',
+          toggleIconHide: '− Icon-Feld ausblenden',
+          customIconLabel: 'Eigene Icon-Bild-URL (Optional)',
+          customIconPlaceholder: 'https://beispiel.de/icon.png — leer lassen für Favicon oder Kategorie-Icon',
+          filterAll: 'Alle',
+          searchPlaceholder: 'Suchen...',
+          emptyTitle: 'Keine Verknüpfungen gefunden',
+          emptySubtitle: 'Leere die Suche, wechsle den Tab oder füge oben einen neuen Link hinzu.',
+          footerNote: 'Central PS5 — Lokal in deinem Browser gespeichert.',
+          currentIpLabel: 'Aktuelle IP',
+          localTag: 'Lokal',
+          editModalTitle: 'Verknüpfung bearbeiten',
+          editIconLabel: 'Eigene Icon-URL (Optional)',
+          editDestination: 'Ziel:',
+          deleteConfirmText: 'Möchtest du diese Verknüpfung wirklich löschen?',
+          confirmDeleteBtn: 'Ja, löschen',
+          deleteBtn: 'Löschen',
+          cancelBtn: 'Abbrechen',
+          saveBtn: 'Speichern',
+          backupModalTitle: 'Backup & Wiederherstellung',
+          backupDesc: 'Deine Links und die PS5-IP werden auf diesem Gerät gespeichert. Exportiere ein JSON-Backup für ein anderes Smartphone oder den PC.',
+          downloadJsonBtn: 'JSON herunterladen',
+          copyJsonBtn: 'JSON kopieren',
+          importLabel: 'Backup-Datei importieren (.json)',
+          selectJsonBtn: 'JSON-Datei auswählen',
+          restoreConfirmText: 'Dadurch werden deine aktuellen Verknüpfungen durch die 9 Standardbeispiele ersetzt. Fortfahren?',
+          confirmRestoreBtn: 'Ja, wiederherstellen',
+          restoreDefaultsBtn: '9 Standardbeispiele wiederherstellen',
+          autoServiceName: 'PS5-Dienst',
+          autoShortcutName: 'PS5-Link',
+          autoNewShortcut: 'Neuer Link',
+          toastSaveError: 'Speichern im Browser fehlgeschlagen.',
+          toastInvalidIp: 'Gib eine gültige IP-Adresse ein (z. B. 192.168.0.73).',
+          toastIpUpdated: 'IP auf {ip} aktualisiert. Lokale Links synchronisiert!',
+          toastMissingLink: 'Bitte gib einen Link oder eine Portnummer ein.',
+          toastLinkAdded: '„{name}“ zum Dashboard hinzugefügt!',
+          toastLinkEmpty: 'Link oder Port darf nicht leer sein.',
+          toastLinkUpdated: 'Verknüpfung erfolgreich aktualisiert!',
+          toastLinkRemoved: 'Verknüpfung entfernt.',
+          toastJsonExported: 'JSON-Backup heruntergeladen!',
+          toastExportError: 'Fehler beim Exportieren.',
+          toastJsonCopied: 'Backup-JSON kopiert!',
+          toastCopyError: 'JSON konnte nicht kopiert werden.',
+          toastJsonImported: '{n} Verknüpfungen erfolgreich importiert!',
+          toastJsonInvalid: 'Ungültige JSON-Datei. Bitte überprüfe die ausgewählte Datei.',
+          toastRestored: 'Die 9 Standardbeispiele wurden wiederhergestellt!',
+        },
+        ru: {
+          htmlLang: 'ru',
+          dir: 'ltr',
+          pageTitle: 'Central PS5 — Панель Ярлыков',
+          backupBtn: 'Бэкап',
+          installAppBtn: 'Установить',
+          installModalTitle: 'Установить как приложение',
+          installModalDesc: 'Добавьте Central PS5 на главный экран, чтобы открывать панель на весь экран как полноценное приложение на телефоне или ПК.',
+          installNativeReady: 'Ваш браузер поддерживает быструю установку в один клик:',
+          installNowBtn: 'Установить сейчас',
+          installAndroidTitle: 'Chrome, Edge, Brave или Firefox',
+          installAndroidStep1: 'Нажмите на меню с тремя точками (⋮) в правом верхнем углу браузера.',
+          installAndroidStep2: 'Выберите «Установить приложение» или «Добавить на главный экран».',
+          installAndroidStep3: 'Подтвердите, нажав «Установить» или «Добавить».',
+          installIosTitle: 'Safari на iOS / iPadOS',
+          installIosStep1: 'Откройте сайт в Safari и нажмите кнопку «Поделиться» (квадрат со стрелкой вверх) внизу.',
+          installIosStep2: 'Прокрутите вниз и выберите «На экран “Домой”».',
+          installIosStep3: 'Нажмите «Добавить» в правом верхнем углу.',
+          installDesktopTitle: 'Chrome, Edge или Brave на ПК',
+          installDesktopStep1: 'Нажмите значок установки в адресной строке справа или откройте меню (⋮).',
+          installDesktopStep2: 'Выберите «Трансляция, сохранение и отправка» → «Установить страницу как приложение».',
+          installDesktopStep3: 'Нажмите «Установить», чтобы создать ярлык на рабочем столе.',
+          installGotItBtn: 'Понятно',
+          toastAppInstalled: 'Central PS5 успешно установлена как приложение!',
+          supportBtn: 'Поддержать',
+          supportBannerTitle: 'Этот инструмент оказался полезен?',
+          supportBannerText: 'Если хотите поблагодарить за решение и поддержать автора, можете угостить кофе на Ko-fi.',
+          supportCta: 'Поддержать на Ko-fi',
+          linksSavedSingular: '1 ссылка сохранена',
+          linksSavedPlural: 'Сохранено ссылок: {n}',
+          heroTitle: 'Все ваши ссылки в одном месте',
+          heroSubtitle: 'Пейлоады, магазины и приложения. Укажите IP вашей PS5, вставьте ссылку или просто номер порта — и он станет ярлыком.',
+          ipLabel: 'Локальный IP вашей PS5',
+          ipAutoBadge: 'Автообновление',
+          ipHelp: 'При смене IP все локальные ярлыки (и ссылки по порту) обновляются автоматически.',
+          saveIpBtn: 'Сохранить IP',
+          linkFieldLabel: 'Ссылка или Порт',
+          linkFieldPlaceholder: 'Напр.: 8080, :9090 или https://superpsx.com',
+          editLinkPlaceholder: 'Напр.: 8080, :9090 или https://...',
+          nameFieldLabel: 'Название',
+          optionalPlaceholder: 'Необязательно',
+          typeFieldLabel: 'Тип',
+          catPayloads: 'Payloads',
+          catLojas: 'Магазины',
+          catApps: 'Приложения',
+          catBadgePayloads: 'PAYLOADS',
+          catBadgeLojas: 'МАГАЗИНЫ',
+          catBadgeApps: 'ПРИЛОЖЕНИЯ',
+          addBtn: 'Добавить',
+          hintTipPrefix: 'Совет: введите только порт (напр.:',
+          hintTipSuffix: '), чтобы привязать его к IP PS5.',
+          hintTagLocal: 'IP PS5',
+          hintTagExternal: 'ВНЕШНИЙ',
+          hintWillOpen: 'Откроет:',
+          toggleIconShow: '+ Своя иконка (необязательно)',
+          toggleIconHide: '− Скрыть поле иконки',
+          customIconLabel: 'URL изображения иконки (необязательно)',
+          customIconPlaceholder: 'https://example.com/icon.png — оставьте пустым для фавиконки или иконки категории',
+          filterAll: 'Все',
+          searchPlaceholder: 'Поиск...',
+          emptyTitle: 'Ярлыки не найдены',
+          emptySubtitle: 'Очистите поиск, переключите вкладку или добавьте новую ссылку выше.',
+          footerNote: 'Central PS5 — Сохраняется локально в вашем браузере.',
+          currentIpLabel: 'Текущий IP',
+          localTag: 'Локально',
+          editModalTitle: 'Редактировать ярлык',
+          editIconLabel: 'URL своей иконки (необязательно)',
+          editDestination: 'Адрес:',
+          deleteConfirmText: 'Вы уверены, что хотите удалить этот ярлык?',
+          confirmDeleteBtn: 'Да, удалить',
+          deleteBtn: 'Удалить',
+          cancelBtn: 'Отмена',
+          saveBtn: 'Сохранить',
+          backupModalTitle: 'Резервное копирование',
+          backupDesc: 'Ссылки и IP PS5 хранятся на этом устройстве. Экспортируйте JSON, чтобы перенести их на другой телефон или ПК.',
+          downloadJsonBtn: 'Скачать JSON',
+          copyJsonBtn: 'Копировать JSON',
+          importLabel: 'Импорт файла резервной копии (.json)',
+          selectJsonBtn: 'Выбрать файл JSON',
+          restoreConfirmText: 'Текущие ярлыки будут заменены 9 стандартными примерами. Продолжить?',
+          confirmRestoreBtn: 'Да, восстановить',
+          restoreDefaultsBtn: 'Восстановить 9 стандартных примеров',
+          autoServiceName: 'Сервис PS5',
+          autoShortcutName: 'Ярлык PS5',
+          autoNewShortcut: 'Новый ярлык',
+          toastSaveError: 'Не удалось сохранить данные в браузере.',
+          toastInvalidIp: 'Введите корректный IP-адрес (напр.: 192.168.0.73).',
+          toastIpUpdated: 'IP обновлён на {ip}. Локальные ярлыки синхронизированы!',
+          toastMissingLink: 'Введите ссылку или номер порта.',
+          toastLinkAdded: '«{name}» добавлен на панель!',
+          toastLinkEmpty: 'Ссылка или порт не могут быть пустыми.',
+          toastLinkUpdated: 'Ярлык успешно обновлён!',
+          toastLinkRemoved: 'Ярлык удалён.',
+          toastJsonExported: 'Файл JSON экспортирован!',
+          toastExportError: 'Ошибка при экспорте файла.',
+          toastJsonCopied: 'JSON резервной копии скопирован!',
+          toastCopyError: 'Не удалось скопировать JSON.',
+          toastJsonImported: 'Успешно импортировано ярлыков: {n}!',
+          toastJsonInvalid: 'Неверный файл JSON. Проверьте выбранный файл.',
+          toastRestored: '9 стандартных примеров восстановлены!',
+        },
+        it: {
+          htmlLang: 'it',
+          dir: 'ltr',
+          pageTitle: 'Central PS5 — Pannello Scorciatoie',
+          backupBtn: 'Backup',
+          installAppBtn: 'Installa App',
+          installModalTitle: 'Installa come App',
+          installModalDesc: 'Aggiungi Central PS5 alla schermata Home per aprirla a schermo intero come un’app nativa su smartphone o PC.',
+          installNativeReady: 'Il tuo browser supporta l’installazione diretta con un clic:',
+          installNowBtn: 'Installa ora',
+          installAndroidTitle: 'Chrome, Edge, Brave o Firefox',
+          installAndroidStep1: 'Tocca il menu con tre puntini (⋮) in alto a destra nel browser.',
+          installAndroidStep2: 'Seleziona “Installa app” o “Aggiungi a schermata Home”.',
+          installAndroidStep3: 'Conferma toccando “Installa” o “Aggiungi”.',
+          installIosTitle: 'Safari su iOS / iPadOS',
+          installIosStep1: 'Apri questo sito in Safari e tocca il pulsante Condividi (quadrato con freccia verso l’alto).',
+          installIosStep2: 'Scorri in basso e tocca “Aggiungi alla schermata Home”.',
+          installIosStep3: 'Tocca “Aggiungi” in alto a destra.',
+          installDesktopTitle: 'Chrome, Edge o Brave su PC',
+          installDesktopStep1: 'Fai clic sull’icona di installazione nella barra degli indirizzi o apri il menu (⋮).',
+          installDesktopStep2: 'Vai su “Trasmetti, salva e condividi” → “Installa pagina come app”.',
+          installDesktopStep3: 'Fai clic su “Installa” per creare un collegamento dedicato sul desktop.',
+          installGotItBtn: 'Capito',
+          toastAppInstalled: 'Central PS5 installata come app con successo!',
+          supportBtn: 'Supporta',
+          supportBannerTitle: 'Questo strumento ti è stato utile?',
+          supportBannerText: 'Se vuoi ringraziare per questa soluzione e supportare il creatore, considera di offrire un caffè su Ko-fi.',
+          supportCta: 'Supporta su Ko-fi',
+          linksSavedSingular: '1 link salvato',
+          linksSavedPlural: '{n} link salvati',
+          heroTitle: 'Tutti i tuoi link, in un solo posto',
+          heroSubtitle: 'Payload, store e app. Imposta l’IP della tua PS5, incolla un link o solo il numero di porta per creare una scorciatoia.',
+          ipLabel: 'IP Locale della tua PS5',
+          ipAutoBadge: 'Sincronizzazione auto',
+          ipHelp: 'Cambiando l’IP, tutte le scorciatoie locali (o per porta) si aggiornano automaticamente.',
+          saveIpBtn: 'Salva IP',
+          linkFieldLabel: 'Link o Porta',
+          linkFieldPlaceholder: 'Es: 8080, :9090 o https://superpsx.com',
+          editLinkPlaceholder: 'Es: 8080, :9090 o https://...',
+          nameFieldLabel: 'Nome',
+          optionalPlaceholder: 'Opzionale',
+          typeFieldLabel: 'Tipo',
+          catPayloads: 'Payload',
+          catLojas: 'Store',
+          catApps: 'App',
+          catBadgePayloads: 'PAYLOAD',
+          catBadgeLojas: 'STORE',
+          catBadgeApps: 'APP',
+          addBtn: 'Aggiungi',
+          hintTipPrefix: 'Suggerimento: digita solo la porta (es:',
+          hintTipSuffix: ') per collegarla all’IP della PS5.',
+          hintTagLocal: 'IP PS5',
+          hintTagExternal: 'ESTERNO',
+          hintWillOpen: 'Aprirà:',
+          toggleIconShow: '+ Icona personalizzata (opzionale)',
+          toggleIconHide: '− Nascondi campo icona',
+          customIconLabel: 'URL Immagine Icona (Opzionale)',
+          customIconPlaceholder: 'https://esempio.com/icona.png — lascia vuoto per favicon o icona categoria',
+          filterAll: 'Tutti',
+          searchPlaceholder: 'Cerca...',
+          emptyTitle: 'Nessuna scorciatoia trovata',
+          emptySubtitle: 'Prova a pulire la ricerca, cambiare scheda o aggiungere un nuovo link qui sopra.',
+          footerNote: 'Central PS5 — Salvato localmente nel tuo browser.',
+          currentIpLabel: 'IP attuale',
+          localTag: 'Locale',
+          editModalTitle: 'Modifica Scorciatoia',
+          editIconLabel: 'URL Icona Personalizzata (Opzionale)',
+          editDestination: 'Destinazione:',
+          deleteConfirmText: 'Sei sicuro di voler eliminare questa scorciatoia?',
+          confirmDeleteBtn: 'Sì, elimina',
+          deleteBtn: 'Elimina',
+          cancelBtn: 'Annulla',
+          saveBtn: 'Salva',
+          backupModalTitle: 'Backup e Ripristino',
+          backupDesc: 'I tuoi link e l’IP della PS5 sono salvati su questo dispositivo. Esporta un backup JSON per trasferirli su un altro telefono o PC.',
+          downloadJsonBtn: 'Scarica JSON',
+          copyJsonBtn: 'Copia JSON',
+          importLabel: 'Importa file di backup (.json)',
+          selectJsonBtn: 'Seleziona file JSON',
+          restoreConfirmText: 'Questo sostituirà le scorciatoie attuali con i 9 esempi iniziali. Continuare?',
+          confirmRestoreBtn: 'Sì, ripristina',
+          restoreDefaultsBtn: 'Ripristina i 9 esempi iniziali',
+          autoServiceName: 'Servizio PS5',
+          autoShortcutName: 'Scorciatoia PS5',
+          autoNewShortcut: 'Nuova Scorciatoia',
+          toastSaveError: 'Impossibile salvare nel browser.',
+          toastInvalidIp: 'Inserisci un indirizzo IP valido (es: 192.168.0.73).',
+          toastIpUpdated: 'IP aggiornato a {ip}. Scorciatoie locali sincronizzate!',
+          toastMissingLink: 'Inserisci un link o un numero di porta.',
+          toastLinkAdded: '"{name}" aggiunto al pannello!',
+          toastLinkEmpty: 'Il link o la porta non possono essere vuoti.',
+          toastLinkUpdated: 'Scorciatoia aggiornata con successo!',
+          toastLinkRemoved: 'Scorciatoia rimossa.',
+          toastJsonExported: 'Backup JSON scaricato!',
+          toastExportError: 'Errore durante l’esportazione.',
+          toastJsonCopied: 'JSON di backup copiato!',
+          toastCopyError: 'Impossibile copiare il JSON.',
+          toastJsonImported: '{n} scorciatoie importate con successo!',
+          toastJsonInvalid: 'File JSON non valido. Controlla il file selezionato.',
+          toastRestored: 'I 9 esempi iniziali sono stati ripristinati!',
+        },
+      };
+
+      // IP padrão inicial
+      const DEFAULT_IP = '192.168.0.73';
+
+      // 9 exemplos iniciais com ícones oficiais configurados
+      const DEFAULT_LINKS = [
+        {
+          id: 'ex-1',
+          name: 'PS5 Library',
+          rawInput: '8080',
+          category: 'lojas',
+          customIcon: '',
+        },
+        {
+          id: 'ex-2',
+          name: 'Hen Cheats',
+          rawInput: 'https://hencheats.vercel.app',
+          category: 'apps',
+          customIcon: '',
+        },
+        {
+          id: 'ex-3',
+          name: 'Cheat Runner',
+          rawInput: '8081',
+          category: 'apps',
+          customIcon: 'https://raw.githubusercontent.com/notmaj0r/CheatRunner/main/CheatRunner.png',
+        },
+        {
+          id: 'ex-4',
+          name: 'SuperPSX',
+          rawInput: 'https://superpsx.com',
+          category: 'lojas',
+          customIcon: '',
+        },
+        {
+          id: 'ex-5',
+          name: 'PSPKG',
+          rawInput: 'https://pspkg.com',
+          category: 'lojas',
+          customIcon: '',
+        },
+        {
+          id: 'ex-6',
+          name: 'Prospero Gallery',
+          rawInput: '8082',
+          category: 'apps',
+          customIcon: 'https://github.com/AmineWallah/ProsperoGallery/raw/main/assets/icon0.png',
+        },
+        {
+          id: 'ex-7',
+          name: 'PS5 Download Manager',
+          rawInput: '9090',
+          category: 'payloads',
+          customIcon: 'https://i.imgur.com/XS1dVAx.png',
+        },
+        {
+          id: 'ex-8',
+          name: 'Payload Manager',
+          rawInput: '9091',
+          category: 'payloads',
+          customIcon: 'https://github.com/itsPLK/ps5-payload-manager/raw/main/assets/icon0.png',
+        },
+        {
+          id: 'ex-9',
+          name: 'Prospero Manager',
+          rawInput: '9092',
+          category: 'payloads',
+          customIcon: 'https://github.com/notmaj0r/ProsperoMgr/raw/main/ProsperoMgr.png',
+        },
+      ];
+
+      // Metadados visuais por categoria
+      const CATEGORY_META = {
+        payloads: {
+          labelKey: 'catBadgePayloads',
+          color: '#3B82F6',
+          badgeClass: 'text-[#3B82F6]',
+          iconBoxClass: 'bg-[#3B82F6]/15 text-[#3B82F6] border-[#3B82F6]/20',
+          svg: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><polyline points="8 10 11 13 8 16"/><line x1="13" y1="16" x2="16" y2="16"/></svg>`,
+        },
+        lojas: {
+          labelKey: 'catBadgeLojas',
+          color: '#10B981',
+          badgeClass: 'text-[#10B981]',
+          iconBoxClass: 'bg-[#10B981]/15 text-[#10B981] border-[#10B981]/20',
+          svg: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+        },
+        apps: {
+          labelKey: 'catBadgeApps',
+          color: '#EC4899',
+          badgeClass: 'text-[#EC4899]',
+          iconBoxClass: 'bg-[#EC4899]/15 text-[#EC4899] border-[#EC4899]/20',
+          svg: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`,
+        },
+      };
+
+      // Estado global da aplicação
+      let state = {
+        ps5Ip: DEFAULT_IP,
+        links: [],
+        lang: 'pt',
+        selectedCategory: 'payloads',
+        activeFilter: 'all',
+        searchQuery: '',
+        editCategory: 'payloads',
+      };
+
+      // Referência ao evento nativo de instalação PWA (Chrome / Edge / Android)
+      let deferredInstallPrompt = null;
+
+      // ==================== PWA (MANIFEST DINÂMICO + INSTALAÇÃO) ====================
+
+      /**
+       * Desenha o ícone da Central PS5 em um canvas e gera Blob URL PNG (192x192 / 512x512)
+       * para que navegadores como Chrome e Safari reconheçam o aplicativo ao instalar.
+       */
+      function createAppIconBlobUrl(size) {
+        return new Promise((resolve) => {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return resolve('');
+
+            // Fundo azul arredondado
+            const radius = size * 0.22;
+            ctx.fillStyle = '#2563EB';
+            ctx.beginPath();
+            ctx.moveTo(radius, 0);
+            ctx.lineTo(size - radius, 0);
+            ctx.quadraticCurveTo(size, 0, size, radius);
+            ctx.lineTo(size, size - radius);
+            ctx.quadraticCurveTo(size, size, size - radius, size);
+            ctx.lineTo(radius, size);
+            ctx.quadraticCurveTo(0, size, 0, size - radius);
+            ctx.lineTo(0, radius);
+            ctx.quadraticCurveTo(0, 0, radius, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            // Símbolos geométricos brancos
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = Math.max(4, size * 0.055);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            const s = size / 24;
+            // Triângulo
+            ctx.beginPath();
+            ctx.moveTo(7 * s, 4.5 * s);
+            ctx.lineTo(9.8 * s, 9.2 * s);
+            ctx.lineTo(4.2 * s, 9.2 * s);
+            ctx.closePath();
+            ctx.stroke();
+
+            // Círculo
+            ctx.beginPath();
+            ctx.arc(17 * s, 7 * s, 2.5 * s, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // X
+            ctx.beginPath();
+            ctx.moveTo(4.8 * s, 14.8 * s);
+            ctx.lineTo(9.2 * s, 19.2 * s);
+            ctx.moveTo(9.2 * s, 14.8 * s);
+            ctx.lineTo(4.8 * s, 19.2 * s);
+            ctx.stroke();
+
+            // Quadrado
+            ctx.strokeRect(14.6 * s, 14.6 * s, 4.8 * s, 4.8 * s);
+
+            canvas.toBlob((blob) => {
+              resolve(blob ? URL.createObjectURL(blob) : '');
+            }, 'image/png');
+          } catch (err) {
+            resolve('');
+          }
+        });
+      }
+
+      async function setupPwaSupport() {
+        try {
+          // Oculta o botão se já estiver rodando instalado em modo standalone
+          const isStandalone =
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.navigator.standalone === true;
+          if (isStandalone) {
+            const btn = document.getElementById('installAppBtn');
+            if (btn) btn.classList.add('hidden');
+          }
+
+          // Gera ícones e anexa o Web App Manifest dinamicamente
+          const [icon192, icon512] = await Promise.all([
+            createAppIconBlobUrl(192),
+            createAppIconBlobUrl(512),
+          ]);
+
+          if (icon192) {
+            const appleLink = document.getElementById('appleTouchIconLink');
+            if (appleLink) appleLink.href = icon192;
+          }
+
+          const manifest = {
+            name: 'Central PS5',
+            short_name: 'Central PS5',
+            description: 'Painel de atalhos rápidos para payloads, lojas e apps do PS5.',
+            start_url: window.location.href,
+            display: 'standalone',
+            background_color: '#060A13',
+            theme_color: '#060A13',
+            icons: [
+              ...(icon192 ? [{ src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' }] : []),
+              ...(icon512 ? [{ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] : []),
+            ],
+          };
+
+          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const manifestLink = document.getElementById('pwaManifestLink');
+          if (manifestLink) manifestLink.href = manifestUrl;
+        } catch (err) {
+          // Falha silenciosa em ambientes restritos
+        }
+
+        // Captura o prompt nativo de instalação no Chrome / Edge / Brave
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          const nativeBanner = document.getElementById('installNativeBanner');
+          if (nativeBanner) nativeBanner.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+          deferredInstallPrompt = null;
+          closeInstallModal();
+          const btn = document.getElementById('installAppBtn');
+          if (btn) btn.classList.add('hidden');
+          showToast(t('toastAppInstalled'), 'success');
+        });
+      }
+
+      function detectPreferredInstallTab() {
+        const ua = (navigator.userAgent || '').toLowerCase();
+        if (/iphone|ipad|ipod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+          return 'ios';
+        }
+        if (/android/.test(ua)) {
+          return 'android';
+        }
+        return 'desktop';
+      }
+
+      function selectInstallTab(tabName) {
+        document.querySelectorAll('.install-tab-btn').forEach((btn) => {
+          const active = btn.dataset.installTab === tabName;
+          if (active) {
+            btn.className = 'install-tab-btn h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-[#1E293B] text-white shadow-sm';
+          } else {
+            btn.className = 'install-tab-btn h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200';
+          }
+        });
+
+        document.querySelectorAll('.install-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `installPanel-${tabName}`);
+        });
+      }
+
+      function openInstallModal() {
+        selectInstallTab(detectPreferredInstallTab());
+        const nativeBanner = document.getElementById('installNativeBanner');
+        if (nativeBanner) {
+          nativeBanner.classList.toggle('hidden', !deferredInstallPrompt);
+        }
+        const modal = document.getElementById('installModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeInstallModal() {
+        const modal = document.getElementById('installModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      async function triggerNativeInstallOrTutorial() {
+        // Se o Chrome/Edge disponibilizou o prompt nativo, força a janela de instalação imediatamente!
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (choice && choice.outcome === 'accepted') {
+              closeInstallModal();
+              return;
+            }
+          } catch (err) {
+            // Se falhar, cai no tutorial
+          }
+        }
+        // Para Safari, Firefox ou quando o navegador ainda não liberou o prompt nativo, abre o tutorial breve
+        openInstallModal();
+      }
+
+      // ==================== TRADUÇÃO (I18N) ====================
+
+      /**
+       * Retorna o texto traduzido para o idioma atual, substituindo variáveis como {n} ou {ip}.
+       */
+      function t(key, vars = {}) {
+        const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.pt;
+        let text = Object.prototype.hasOwnProperty.call(dict, key)
+          ? dict[key]
+          : (Object.prototype.hasOwnProperty.call(TRANSLATIONS.pt, key) ? TRANSLATIONS.pt[key] : key);
+
+        Object.keys(vars).forEach((k) => {
+          text = text.replace(new RegExp(`\\{${k}\\}`, 'g'), String(vars[k]));
+        });
+        return text;
+      }
+
+      function applyTranslations() {
+        document.documentElement.lang = t('htmlLang');
+        document.documentElement.dir = t('dir');
+        document.title = t('pageTitle');
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key) el.textContent = t(key);
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (key) el.setAttribute('placeholder', t(key));
+        });
+
+        const iconContainer = document.getElementById('customIconContainer');
+        const isHidden = iconContainer.classList.contains('hidden');
+        document.getElementById('toggleIconFieldLabel').textContent = isHidden
+          ? t('toggleIconShow')
+          : t('toggleIconHide');
+
+        document.getElementById('langSelector').value = state.lang;
+        updateLinkPreviewHint();
+        updateEditPreview();
+        renderCards();
+      }
+
+      /**
+       * Limpa o IP digitado pelo usuário (remove http://, barras e espaços).
+       */
+      function sanitizeIp(rawIp) {
+        return String(rawIp || '')
+          .trim()
+          .replace(/^https?:\/\//i, '')
+          .replace(/\/.*$/, '')
+          .replace(/:.*$/, '')
+          .trim();
+      }
+
+      /**
+       * Verifica se o hostname corresponde a um endereço de rede local ou localhost.
+       */
+      function isLocalHostname(hostname) {
+        if (!hostname) return false;
+        const h = hostname.toLowerCase();
+        return (
+          h === 'localhost' ||
+          h.endsWith('.local') ||
+          /^127\./.test(h) ||
+          /^10\./.test(h) ||
+          /^192\.168\./.test(h) ||
+          /^172\.(1[6-9]|2\d|3[0-1])\./.test(h)
+        );
+      }
+
+      /**
+       * Resolve o campo rawInput (porta, IP local ou URL externa) usando o IP atual do PS5.
+       * Retorna { href, display, isLocal, hostname }.
+       */
+      function resolveLink(rawInput, currentIp) {
+        const cleaned = String(rawInput || '').trim();
+        const ip = sanitizeIp(currentIp) || DEFAULT_IP;
+
+        if (!cleaned) {
+          return { href: `http://${ip}`, display: ip, isLocal: true, hostname: ip };
+        }
+
+        // Caso 1: Apenas porta ou porta com caminho (ex: "8080", ":9090", "8080/payloads", ":8080/index.html")
+        const portMatch = cleaned.match(/^:?(\d{1,5})(\/.*)?$/);
+        if (portMatch) {
+          const port = portMatch[1];
+          const path = portMatch[2] || '';
+          return {
+            href: `http://${ip}:${port}${path}`,
+            display: `${ip}:${port}${path}`,
+            isLocal: true,
+            hostname: ip,
+          };
+        }
+
+        // Caso 2: Caminho relativo direto no IP do PS5 (ex: "/etahen")
+        if (cleaned.startsWith('/')) {
+          return {
+            href: `http://${ip}${cleaned}`,
+            display: `${ip}${cleaned}`,
+            isLocal: true,
+            hostname: ip,
+          };
+        }
+
+        // Caso 3: URL completa ou domínio/IP
+        const hasProtocol = /^https?:\/\//i.test(cleaned);
+        // Se começar com IP local sem protocolo, usa http://; caso contrário https://
+        const startsWithLocalIp = /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[0-1])\.|127\.|localhost)/i.test(cleaned);
+        const urlCandidate = hasProtocol ? cleaned : (startsWithLocalIp ? `http://${cleaned}` : `https://${cleaned}`);
+
+        try {
+          const parsed = new URL(urlCandidate);
+          const local = isLocalHostname(parsed.hostname);
+
+          // Se for um IP local (ex: 192.168.x.x), substitui automaticamente pelo IP atual do PS5!
+          if (local) {
+            const portPart = parsed.port ? `:${parsed.port}` : '';
+            const pathPart = (parsed.pathname && parsed.pathname !== '/') ? parsed.pathname : '';
+            const queryPart = parsed.search || '';
+            const hashPart = parsed.hash || '';
+            const display = `${ip}${portPart}${pathPart}`;
+            return {
+              href: `http://${ip}${portPart}${pathPart}${queryPart}${hashPart}`,
+              display,
+              isLocal: true,
+              hostname: ip,
+            };
+          }
+
+          // Site externo
+          const hostDisplay = parsed.hostname.replace(/^www\./i, '');
+          const portPart = parsed.port ? `:${parsed.port}` : '';
+          const pathPart = (parsed.pathname && parsed.pathname !== '/') ? parsed.pathname : '';
+          return {
+            href: parsed.href,
+            display: `${hostDisplay}${portPart}${pathPart}`,
+            isLocal: false,
+            hostname: parsed.hostname,
+          };
+        } catch (err) {
+          return {
+            href: urlCandidate,
+            display: cleaned,
+            isLocal: startsWithLocalIp,
+            hostname: '',
+          };
+        }
+      }
+
+      /**
+       * Gera um nome automático amigável caso o usuário deixe o campo "Nome" vazio.
+       */
+      function generateAutoName(rawInput, currentIp) {
+        const resolved = resolveLink(rawInput, currentIp);
+        if (resolved.isLocal) {
+          const portMatch = String(rawInput).trim().match(/^:?(\d{1,5})/);
+          if (portMatch) return `${t('autoServiceName')} :${portMatch[1]}`;
+          return `${t('autoShortcutName')} (${resolved.display})`;
+        }
+        if (resolved.hostname) {
+          const base = resolved.hostname.replace(/^www\./i, '').split('.')[0];
+          return base.charAt(0).toUpperCase() + base.slice(1);
+        }
+        return t('autoNewShortcut');
+      }
+
+      /**
+       * Escapa HTML para evitar XSS ao renderizar textos dinâmicos.
+       */
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // ==================== PERSISTÊNCIA (LOCALSTORAGE) ====================
+
+      function loadState() {
+        try {
+          const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
+          if (savedLang && TRANSLATIONS[savedLang]) {
+            state.lang = savedLang;
+          } else {
+            const browserLang = (navigator.language || 'pt').slice(0, 2).toLowerCase();
+            state.lang = TRANSLATIONS[browserLang] ? browserLang : 'pt';
+          }
+
+          const savedIp = localStorage.getItem(STORAGE_KEYS.IP);
+          state.ps5Ip = savedIp ? sanitizeIp(savedIp) || DEFAULT_IP : DEFAULT_IP;
+
+          const savedLinks = localStorage.getItem(STORAGE_KEYS.LINKS);
+          if (savedLinks) {
+            const parsed = JSON.parse(savedLinks);
+            if (Array.isArray(parsed)) {
+              // Atualiza ícones padrão recém-adicionados nos exemplos iniciais sem sobrescrever ícones personalizados do usuário
+              const defaultIconMap = Object.fromEntries(
+                DEFAULT_LINKS.filter((d) => d.customIcon).map((d) => [d.id, d.customIcon])
+              );
+              let updatedDefaults = false;
+              state.links = parsed.map((item) => {
+                if (item && defaultIconMap[item.id] && !item.customIcon) {
+                  updatedDefaults = true;
+                  return { ...item, customIcon: defaultIconMap[item.id] };
+                }
+                return item;
+              });
+              if (updatedDefaults) saveState();
+              return;
+            }
+          }
+          // Primeira visita: carrega os 9 exemplos iniciais
+          state.links = JSON.parse(JSON.stringify(DEFAULT_LINKS));
+          saveState();
+        } catch (err) {
+          state.ps5Ip = DEFAULT_IP;
+          state.links = JSON.parse(JSON.stringify(DEFAULT_LINKS));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.IP, state.ps5Ip);
+          localStorage.setItem(STORAGE_KEYS.LINKS, JSON.stringify(state.links));
+          localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
+        } catch (err) {
+          showToast(t('toastSaveError'), 'error');
+        }
+      }
+
+      // ==================== NOTIFICAÇÃO TOAST ====================
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+
+        const styles = {
+          success: 'bg-[#0F1624] border-emerald-500/40 text-emerald-100',
+          info: 'bg-[#0F1624] border-blue-500/40 text-blue-100',
+          error: 'bg-[#0F1624] border-red-500/40 text-red-100',
+        };
+        const dotStyles = {
+          success: 'bg-emerald-400',
+          info: 'bg-blue-400',
+          error: 'bg-red-400',
+        };
+
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-xs sm:text-sm font-medium transition-all duration-300 opacity-0 translate-y-2 ${styles[type] || styles.info}`;
+        toast.innerHTML = `
+          <span class="w-2 h-2 rounded-full shrink-0 ${dotStyles[type] || dotStyles.info}"></span>
+          <span class="leading-snug">${escapeHtml(message)}</span>
+        `;
+
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('opacity-0', 'translate-y-2');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      // ==================== RENDERIZAÇÃO ====================
+
+      function updateIpDisplays() {
+        document.getElementById('headerIpText').textContent = state.ps5Ip;
+        document.getElementById('footerIpText').textContent = state.ps5Ip;
+        document.getElementById('ps5IpInput').value = state.ps5Ip;
+      }
+
+      function updateCounters() {
+        const total = state.links.length;
+        const counts = {
+          all: total,
+          payloads: state.links.filter((l) => l.category === 'payloads').length,
+          lojas: state.links.filter((l) => l.category === 'lojas').length,
+          apps: state.links.filter((l) => l.category === 'apps').length,
+        };
+
+        document.getElementById('totalLinksHeader').textContent =
+          total === 1 ? t('linksSavedSingular') : t('linksSavedPlural', { n: total });
+
+        document.getElementById('count-all').textContent = counts.all;
+        document.getElementById('count-payloads').textContent = counts.payloads;
+        document.getElementById('count-lojas').textContent = counts.lojas;
+        document.getElementById('count-apps').textContent = counts.apps;
+      }
+
+      /**
+       * Constrói o HTML do ícone principal do card.
+       * Prioridade:
+       * 1) URL de ícone personalizado (se fornecida)
+       * 2) Favicon externo (somente se NÃO for IP local; fallback silencioso para SVG da categoria)
+       * 3) Ícone SVG da categoria
+       */
+      function buildCardIconHtml(link, resolved) {
+        const meta = CATEGORY_META[link.category] || CATEGORY_META.apps;
+        const fallbackSvg = meta.svg;
+
+        // 1. Ícone personalizado informado pelo usuário
+        if (link.customIcon && /^https?:\/\//i.test(link.customIcon.trim())) {
+          const safeUrl = escapeHtml(link.customIcon.trim());
+          return `
+            <div class="w-12 h-12 rounded-2xl border ${meta.iconBoxClass} flex items-center justify-center overflow-hidden shrink-0">
+              <img
+                src="${safeUrl}"
+                alt=""
+                loading="lazy"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <span class="hidden">${fallbackSvg}</span>
+            </div>
+          `;
+        }
+
+        // 2. Site externo: tenta puxar favicon público com fallback silencioso para o SVG da categoria
+        // Nunca faz requisição de favicon para IPs locais!
+        if (!resolved.isLocal && resolved.hostname) {
+          const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(resolved.hostname)}&sz=64`;
+          return `
+            <div class="w-12 h-12 rounded-2xl border ${meta.iconBoxClass} flex items-center justify-center overflow-hidden shrink-0">
+              <img
+                src="${faviconUrl}"
+                alt=""
+                loading="lazy"
+                class="w-6 h-6 object-contain rounded"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <span class="hidden">${fallbackSvg}</span>
+            </div>
+          `;
+        }
+
+        // 3. Padrão (ou IP local sem ícone personalizado): SVG da categoria
+        return `
+          <div class="w-12 h-12 rounded-2xl border ${meta.iconBoxClass} flex items-center justify-center shrink-0">
+            ${fallbackSvg}
+          </div>
+        `;
+      }
+
+      /**
+       * Pequeno ícone ao lado do endereço exibido no card.
+       */
+      function buildAddressPrefixIcon(resolved) {
+        if (resolved.isLocal) {
+          // Ícone de rede local / console
+          return `<svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
+        }
+        return `<svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+      }
+
+      function renderCards() {
+        updateCounters();
+
+        const grid = document.getElementById('cardsGrid');
+        const emptyState = document.getElementById('emptyState');
+        const query = state.searchQuery.trim().toLowerCase();
+
+        const filtered = state.links.filter((link) => {
+          if (state.activeFilter !== 'all' && link.category !== state.activeFilter) {
+            return false;
+          }
+          if (!query) return true;
+
+          const resolved = resolveLink(link.rawInput, state.ps5Ip);
+          return (
+            link.name.toLowerCase().includes(query) ||
+            resolved.display.toLowerCase().includes(query) ||
+            link.rawInput.toLowerCase().includes(query) ||
+            link.category.toLowerCase().includes(query)
+          );
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+
+        grid.innerHTML = filtered
+          .map((link) => {
+            const meta = CATEGORY_META[link.category] || CATEGORY_META.apps;
+            const resolved = resolveLink(link.rawInput, state.ps5Ip);
+
+            return `
+              <article class="group relative bg-[#0F1624] hover:bg-[#131C2E] border border-[#1E293B] hover:border-slate-600/80 rounded-2xl transition-all duration-200 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-xl hover:shadow-black/30 hover:-translate-y-0.5">
+                <!-- Área clicável principal do card -->
+                <a
+                  href="${escapeHtml(resolved.href)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 p-5 flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 rounded-2xl"
+                >
+                  <div class="flex items-start justify-between gap-2">
+                    ${buildCardIconHtml(link, resolved)}
+                  </div>
+
+                  <div class="space-y-1.5 min-w-0">
+                    <h3 class="text-[15px] font-bold text-white leading-snug line-clamp-2 group-hover:text-blue-300 transition-colors">
+                      ${escapeHtml(link.name)}
+                    </h3>
+
+                    <div class="flex items-center gap-1.5 text-xs text-slate-400 min-w-0">
+                      ${buildAddressPrefixIcon(resolved)}
+                      <span dir="ltr" class="truncate font-mono text-[11.5px]">${escapeHtml(resolved.display)}</span>
+                    </div>
+                  </div>
+
+                  <div class="pt-1 flex items-center justify-between">
+                    <span class="text-[10.5px] font-bold tracking-wider uppercase ${meta.badgeClass}">
+                      ${escapeHtml(t(meta.labelKey))}
+                    </span>
+                    ${
+                      resolved.isLocal
+                        ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400">${escapeHtml(t('localTag'))}</span>`
+                        : ''
+                    }
+                  </div>
+                </a>
+
+                <!-- Botão de Editar/Excluir (sempre acessível no touch e destacado no hover) -->
+                <button
+                  type="button"
+                  data-edit-id="${escapeHtml(link.id)}"
+                  title="Editar ou excluir atalho"
+                  aria-label="Editar ${escapeHtml(link.name)}"
+                  class="edit-card-btn absolute top-3 end-3 p-2.5 rounded-xl bg-[#0A101D]/80 hover:bg-slate-800 border border-[#1E293B] text-slate-400 hover:text-white opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer"
+                >
+                  <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                </button>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      // ==================== INTERAÇÕES DO FORMULÁRIO PRINCIPAL ====================
+
+      function updateCategorySelectorUI() {
+        document.querySelectorAll('.category-selector').forEach((btn) => {
+          const isSelected = btn.dataset.category === state.selectedCategory;
+          if (isSelected) {
+            btn.classList.add('bg-[#1E293B]', 'text-white', 'shadow-sm');
+            btn.classList.remove('text-slate-400');
+          } else {
+            btn.classList.remove('bg-[#1E293B]', 'text-white', 'shadow-sm');
+            btn.classList.add('text-slate-400');
+          }
+        });
+      }
+
+      function updateLinkPreviewHint() {
+        const raw = document.getElementById('linkInput').value.trim();
+        const hintEl = document.getElementById('linkPreviewHint');
+
+        if (!raw) {
+          hintEl.innerHTML = `
+            <svg class="w-3.5 h-3.5 text-blue-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>${escapeHtml(t('hintTipPrefix'))} <code class="text-slate-200 font-mono">8080</code>${escapeHtml(t('hintTipSuffix'))}</span>
+          `;
+          return;
+        }
+
+        const resolved = resolveLink(raw, state.ps5Ip);
+        const tag = resolved.isLocal
+          ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold text-[10px]">${escapeHtml(t('hintTagLocal'))}</span>`
+          : `<span class="px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400 font-semibold text-[10px]">${escapeHtml(t('hintTagExternal'))}</span>`;
+
+        hintEl.innerHTML = `
+          ${tag}
+          <span class="truncate">${escapeHtml(t('hintWillOpen'))} <code dir="ltr" class="text-slate-200 font-mono">${escapeHtml(resolved.href)}</code></span>
+        `;
+      }
+
+      // ==================== MODAL DE EDIÇÃO ====================
+
+      function updateEditCategoryUI() {
+        document.querySelectorAll('.edit-cat-btn').forEach((btn) => {
+          const isSelected = btn.dataset.editCat === state.editCategory;
+          if (isSelected) {
+            btn.className = 'edit-cat-btn rounded-lg text-xs font-semibold transition-all cursor-pointer bg-[#1E293B] text-white shadow-sm';
+          } else {
+            btn.className = 'edit-cat-btn rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200';
+          }
+        });
+      }
+
+      function updateEditPreview() {
+        const raw = document.getElementById('editRawInput').value.trim();
+        const preview = document.getElementById('editResolvedPreview');
+        if (!raw) {
+          preview.textContent = '';
+          return;
+        }
+        const resolved = resolveLink(raw, state.ps5Ip);
+        preview.textContent = `${t('editDestination')} ${resolved.href}`;
+      }
+
+      function openEditModal(linkId) {
+        const link = state.links.find((l) => l.id === linkId);
+        if (!link) return;
+
+        document.getElementById('editLinkId').value = link.id;
+        document.getElementById('editNameInput').value = link.name;
+        document.getElementById('editRawInput').value = link.rawInput;
+        document.getElementById('editIconInput').value = link.customIcon || '';
+        state.editCategory = link.category;
+
+        document.getElementById('deleteConfirmBox').classList.add('hidden');
+        updateEditCategoryUI();
+        updateEditPreview();
+
+        const modal = document.getElementById('editModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeEditModal() {
+        const modal = document.getElementById('editModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // ==================== MODAL DE BACKUP ====================
+
+      function openBackupModal() {
+        document.getElementById('restoreConfirmBox').classList.add('hidden');
+        const modal = document.getElementById('backupModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeBackupModal() {
+        const modal = document.getElementById('backupModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function buildBackupPayload() {
+        return JSON.stringify(
+          {
+            app: 'Central PS5',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            ps5Ip: state.ps5Ip,
+            links: state.links,
+          },
+          null,
+          2
+        );
+      }
+
+      function copyTextToClipboard(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(t('toastJsonCopied'), 'success');
+        } catch (err) {
+          showToast(t('toastCopyError'), 'error');
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      // ==================== EVENT LISTENERS ====================
+
+      function bindEvents() {
+        // Troca de idioma
+        document.getElementById('langSelector').addEventListener('change', (e) => {
+          const nextLang = e.target.value;
+          if (TRANSLATIONS[nextLang]) {
+            state.lang = nextLang;
+            saveState();
+            applyTranslations();
+          }
+        });
+
+        // Salvar IP do PS5
+        document.getElementById('ipConfigForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('ps5IpInput');
+          const cleanedIp = sanitizeIp(input.value);
+
+          if (!cleanedIp) {
+            showToast(t('toastInvalidIp'), 'error');
+            input.focus();
+            return;
+          }
+
+          state.ps5Ip = cleanedIp;
+          saveState();
+          updateIpDisplays();
+          updateLinkPreviewHint();
+          renderCards();
+          showToast(t('toastIpUpdated', { ip: cleanedIp }), 'success');
+        });
+
+        // Badge de IP no cabeçalho foca no campo de IP
+        document.getElementById('headerIpBadge').addEventListener('click', () => {
+          const input = document.getElementById('ps5IpInput');
+          input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => {
+            input.focus();
+            input.select();
+          }, 250);
+        });
+
+        // Seletores de categoria no formulário principal
+        document.querySelectorAll('.category-selector').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedCategory = btn.dataset.category;
+            updateCategorySelectorUI();
+          });
+        });
+
+        // Prévia em tempo real do link/porta
+        document.getElementById('linkInput').addEventListener('input', updateLinkPreviewHint);
+
+        // Expandir/ocultar campo de ícone personalizado
+        document.getElementById('toggleIconFieldBtn').addEventListener('click', () => {
+          const container = document.getElementById('customIconContainer');
+          const label = document.getElementById('toggleIconFieldLabel');
+          const isHidden = container.classList.toggle('hidden');
+          label.textContent = isHidden ? t('toggleIconShow') : t('toggleIconHide');
+          if (!isHidden) {
+            document.getElementById('iconUrlInput').focus();
+          }
+        });
+
+        // Adicionar novo atalho
+        document.getElementById('addLinkForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const rawInput = document.getElementById('linkInput').value.trim();
+          const nameInput = document.getElementById('nameInput').value.trim();
+          const iconUrl = document.getElementById('iconUrlInput').value.trim();
+
+          if (!rawInput) {
+            showToast(t('toastMissingLink'), 'error');
+            return;
+          }
+
+          const newLink = {
+            id: `link-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            name: nameInput || generateAutoName(rawInput, state.ps5Ip),
+            rawInput,
+            category: state.selectedCategory,
+            customIcon: iconUrl,
+          };
+
+          state.links.unshift(newLink);
+          saveState();
+          renderCards();
+
+          // Limpa o formulário
+          document.getElementById('linkInput').value = '';
+          document.getElementById('nameInput').value = '';
+          document.getElementById('iconUrlInput').value = '';
+          updateLinkPreviewHint();
+
+          showToast(t('toastLinkAdded', { name: newLink.name }), 'success');
+        });
+
+        // Abas de filtro
+        document.querySelectorAll('.filter-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            state.activeFilter = tab.dataset.filter;
+            document.querySelectorAll('.filter-tab').forEach((tabEl) => {
+              const active = tabEl.dataset.filter === state.activeFilter;
+              if (active) {
+                tabEl.classList.add('text-white', 'border-blue-500', 'font-semibold');
+                tabEl.classList.remove('text-slate-400', 'border-transparent', 'font-medium');
+              } else {
+                tabEl.classList.remove('text-white', 'border-blue-500', 'font-semibold');
+                tabEl.classList.add('text-slate-400', 'border-transparent', 'font-medium');
+              }
+            });
+            renderCards();
+          });
+        });
+
+        // Busca em tempo real
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderCards();
+        });
+
+        // Delegação de clique nos botões de editar dos cards
+        document.getElementById('cardsGrid').addEventListener('click', (e) => {
+          const editBtn = e.target.closest('.edit-card-btn');
+          if (editBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            openEditModal(editBtn.dataset.editId);
+          }
+        });
+
+        // Eventos do Modal de Edição
+        document.getElementById('closeEditModalBtn').addEventListener('click', closeEditModal);
+        document.getElementById('cancelEditBtn').addEventListener('click', closeEditModal);
+        document.getElementById('editModal').addEventListener('click', (e) => {
+          if (e.target.id === 'editModal') closeEditModal();
+        });
+
+        document.querySelectorAll('.edit-cat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.editCategory = btn.dataset.editCat;
+            updateEditCategoryUI();
+          });
+        });
+
+        document.getElementById('editRawInput').addEventListener('input', updateEditPreview);
+
+        document.getElementById('editLinkForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('editLinkId').value;
+          const name = document.getElementById('editNameInput').value.trim();
+          const rawInput = document.getElementById('editRawInput').value.trim();
+          const customIcon = document.getElementById('editIconInput').value.trim();
+
+          if (!rawInput) {
+            showToast(t('toastLinkEmpty'), 'error');
+            return;
+          }
+
+          const idx = state.links.findIndex((l) => l.id === id);
+          if (idx !== -1) {
+            state.links[idx] = {
+              ...state.links[idx],
+              name: name || generateAutoName(rawInput, state.ps5Ip),
+              rawInput,
+              category: state.editCategory,
+              customIcon,
+            };
+            saveState();
+            renderCards();
+            closeEditModal();
+            showToast(t('toastLinkUpdated'), 'success');
+          }
+        });
+
+        // Fluxo de exclusão inline no modal
+        document.getElementById('triggerDeleteBtn').addEventListener('click', () => {
+          document.getElementById('deleteConfirmBox').classList.remove('hidden');
+        });
+        document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+          document.getElementById('deleteConfirmBox').classList.add('hidden');
+        });
+        document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+          const id = document.getElementById('editLinkId').value;
+          state.links = state.links.filter((l) => l.id !== id);
+          saveState();
+          renderCards();
+          closeEditModal();
+          showToast(t('toastLinkRemoved'), 'info');
+        });
+
+        // Eventos do Modal de Backup
+        document.getElementById('openBackupBtn').addEventListener('click', openBackupModal);
+        document.getElementById('closeBackupModalBtn').addEventListener('click', closeBackupModal);
+        document.getElementById('backupModal').addEventListener('click', (e) => {
+          if (e.target.id === 'backupModal') closeBackupModal();
+        });
+
+        // Exportar JSON (Download)
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          try {
+            const blob = new Blob([buildBackupPayload()], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `central-ps5-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(t('toastJsonExported'), 'success');
+          } catch (err) {
+            showToast(t('toastExportError'), 'error');
+          }
+        });
+
+        // Copiar JSON
+        document.getElementById('copyJsonBtn').addEventListener('click', () => {
+          copyTextToClipboard(buildBackupPayload());
+        });
+
+        // Importar JSON
+        const importInput = document.getElementById('importFileInput');
+        document.getElementById('importJsonBtn').addEventListener('click', () => {
+          importInput.value = '';
+          importInput.click();
+        });
+
+        importInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const data = JSON.parse(ev.target.result);
+              const importedLinks = Array.isArray(data) ? data : data.links;
+
+              if (!Array.isArray(importedLinks)) {
+                throw new Error('Formato inválido');
+              }
+
+              // Valida e normaliza os itens importados
+              const validCategories = ['payloads', 'lojas', 'apps'];
+              const sanitizedLinks = importedLinks
+                .filter((item) => item && typeof item.rawInput === 'string')
+                .map((item, i) => ({
+                  id: item.id || `imp-${Date.now()}-${i}`,
+                  name: item.name || generateAutoName(item.rawInput, state.ps5Ip),
+                  rawInput: item.rawInput.trim(),
+                  category: validCategories.includes(item.category) ? item.category : 'apps',
+                  customIcon: typeof item.customIcon === 'string' ? item.customIcon.trim() : '',
+                }));
+
+              if (data.ps5Ip && typeof data.ps5Ip === 'string') {
+                state.ps5Ip = sanitizeIp(data.ps5Ip) || state.ps5Ip;
+              }
+
+              state.links = sanitizedLinks;
+              saveState();
+              updateIpDisplays();
+              renderCards();
+              closeBackupModal();
+              showToast(t('toastJsonImported', { n: sanitizedLinks.length }), 'success');
+            } catch (err) {
+              showToast(t('toastJsonInvalid'), 'error');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        // Restaurar exemplos iniciais
+        document.getElementById('triggerRestoreBtn').addEventListener('click', () => {
+          document.getElementById('restoreConfirmBox').classList.remove('hidden');
+        });
+        document.getElementById('cancelRestoreBtn').addEventListener('click', () => {
+          document.getElementById('restoreConfirmBox').classList.add('hidden');
+        });
+        document.getElementById('confirmRestoreBtn').addEventListener('click', () => {
+          state.links = JSON.parse(JSON.stringify(DEFAULT_LINKS));
+          saveState();
+          renderCards();
+          closeBackupModal();
+          showToast(t('toastRestored'), 'info');
+        });
+
+        // Fechar modais com tecla ESC
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeEditModal();
+            closeBackupModal();
+            closeInstallModal();
+          }
+        });
+
+        // Botão e modal de Instalar como App
+        document.getElementById('installAppBtn').addEventListener('click', triggerNativeInstallOrTutorial);
+        document.getElementById('installNativeTriggerBtn').addEventListener('click', triggerNativeInstallOrTutorial);
+        document.getElementById('closeInstallModalBtn').addEventListener('click', closeInstallModal);
+        document.getElementById('closeInstallFooterBtn').addEventListener('click', closeInstallModal);
+        document.getElementById('installModal').addEventListener('click', (e) => {
+          if (e.target.id === 'installModal') closeInstallModal();
+        });
+        document.querySelectorAll('.install-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => selectInstallTab(btn.dataset.installTab));
+        });
+      }
+
+      // ==================== INICIALIZAÇÃO ====================
+
+      function init() {
+        loadState();
+        updateIpDisplays();
+        updateCategorySelectorUI();
+        applyTranslations();
+        bindEvents();
+        setupPwaSupport();
+      }
+
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
