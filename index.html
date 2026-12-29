@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Central PS5" />
-  <link id="pwaManifestLink" rel="manifest" />
-  <link id="appleTouchIconLink" rel="apple-touch-icon" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="./icon.png" />
+  <link id="pwaManifestLink" rel="manifest" href="./manifest.json" />
   <title>Central PS5 — Painel de Atalhos</title>
 
   <!-- Fonte Inter + Noto Sans Arabic (para excelente leitura em árabe) -->
@@ -46,11 +47,17 @@
   <!-- ==================== CABEÇALHO ==================== -->
   <header class="sticky top-0 z-30 bg-[#060A13]/90 backdrop-blur-md border-b border-[#1E293B]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Logo Central PS5 -->
+      <!-- Logo Central PS5 (usa ./icon.png no GitHub Pages com fallback automático para SVG) -->
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shrink-0 shadow-lg shadow-blue-600/20">
-          <!-- Ícone geométrico inspirado nos símbolos do controle -->
-          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shrink-0 shadow-lg shadow-blue-600/20 overflow-hidden">
+          <img
+            src="./icon.png"
+            alt="Central PS5"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <!-- Ícone geométrico fallback (exibido caso icon.png não exista no ambiente) -->
+          <svg class="hidden w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <!-- Triângulo (topo esquerdo) -->
             <path d="M7 4.5 L9.8 9.2 H4.2 Z" />
             <!-- Círculo (topo direito) -->
@@ -421,7 +428,7 @@
     <section aria-live="polite">
       <div
         id="cardsGrid"
-        class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"
       >
         <!-- Cards renderizados dinamicamente via JavaScript -->
       </div>
@@ -445,7 +452,7 @@
     </section>
   </main>
 
-  <!-- Rodapé com apoio Ko-fi -->
+  <!-- ==================== RODAPÉ COM APOIO KO-FI ==================== -->
   <footer class="border-t border-[#1E293B]/60 py-7 mt-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
       <!-- Banner de agradecimento / apoio no Ko-fi -->
@@ -1782,80 +1789,15 @@
       // Referência ao evento nativo de instalação PWA (Chrome / Edge / Android)
       let deferredInstallPrompt = null;
 
-      // ==================== PWA (MANIFEST DINÂMICO + INSTALAÇÃO) ====================
+      // ==================== PWA (MANIFEST ESTÁTICO + SERVICE WORKER + INSTALAÇÃO) ====================
 
       /**
-       * Desenha o ícone da Central PS5 em um canvas e gera Blob URL PNG (192x192 / 512x512)
-       * para que navegadores como Chrome e Safari reconheçam o aplicativo ao instalar.
+       * Registra o Service Worker (./sw.js) em ambientes HTTPS / localhost (como o GitHub Pages)
+       * para habilitar o prompt nativo de instalação com 1 clique no Chrome/Edge e cache offline.
        */
-      function createAppIconBlobUrl(size) {
-        return new Promise((resolve) => {
-          try {
-            const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return resolve('');
-
-            // Fundo azul arredondado
-            const radius = size * 0.22;
-            ctx.fillStyle = '#2563EB';
-            ctx.beginPath();
-            ctx.moveTo(radius, 0);
-            ctx.lineTo(size - radius, 0);
-            ctx.quadraticCurveTo(size, 0, size, radius);
-            ctx.lineTo(size, size - radius);
-            ctx.quadraticCurveTo(size, size, size - radius, size);
-            ctx.lineTo(radius, size);
-            ctx.quadraticCurveTo(0, size, 0, size - radius);
-            ctx.lineTo(0, radius);
-            ctx.quadraticCurveTo(0, 0, radius, 0);
-            ctx.closePath();
-            ctx.fill();
-
-            // Símbolos geométricos brancos
-            ctx.strokeStyle = '#FFFFFF';
-            ctx.lineWidth = Math.max(4, size * 0.055);
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            const s = size / 24;
-            // Triângulo
-            ctx.beginPath();
-            ctx.moveTo(7 * s, 4.5 * s);
-            ctx.lineTo(9.8 * s, 9.2 * s);
-            ctx.lineTo(4.2 * s, 9.2 * s);
-            ctx.closePath();
-            ctx.stroke();
-
-            // Círculo
-            ctx.beginPath();
-            ctx.arc(17 * s, 7 * s, 2.5 * s, 0, Math.PI * 2);
-            ctx.stroke();
-
-            // X
-            ctx.beginPath();
-            ctx.moveTo(4.8 * s, 14.8 * s);
-            ctx.lineTo(9.2 * s, 19.2 * s);
-            ctx.moveTo(9.2 * s, 14.8 * s);
-            ctx.lineTo(4.8 * s, 19.2 * s);
-            ctx.stroke();
-
-            // Quadrado
-            ctx.strokeRect(14.6 * s, 14.6 * s, 4.8 * s, 4.8 * s);
-
-            canvas.toBlob((blob) => {
-              resolve(blob ? URL.createObjectURL(blob) : '');
-            }, 'image/png');
-          } catch (err) {
-            resolve('');
-          }
-        });
-      }
-
-      async function setupPwaSupport() {
+      function setupPwaSupport() {
         try {
-          // Oculta o botão se já estiver rodando instalado em modo standalone
+          // Oculta o botão se o site já estiver aberto como aplicativo instalado (standalone)
           const isStandalone =
             window.matchMedia('(display-mode: standalone)').matches ||
             window.navigator.standalone === true;
@@ -1864,35 +1806,19 @@
             if (btn) btn.classList.add('hidden');
           }
 
-          // Gera ícones e anexa o Web App Manifest dinamicamente
-          const [icon192, icon512] = await Promise.all([
-            createAppIconBlobUrl(192),
-            createAppIconBlobUrl(512),
-          ]);
+          // Registra ./sw.js somente em HTTPS ou localhost (evita erros em pré-visualizações)
+          const isSecureOrigin =
+            window.location.protocol === 'https:' ||
+            window.location.hostname === 'localhost' ||
+            window.location.hostname === '127.0.0.1';
 
-          if (icon192) {
-            const appleLink = document.getElementById('appleTouchIconLink');
-            if (appleLink) appleLink.href = icon192;
+          if ('serviceWorker' in navigator && isSecureOrigin) {
+            navigator.serviceWorker
+              .register('./sw.js', { scope: './' })
+              .catch(() => {
+                // Falha silenciosa se sw.js não estiver presente no ambiente atual
+              });
           }
-
-          const manifest = {
-            name: 'Central PS5',
-            short_name: 'Central PS5',
-            description: 'Painel de atalhos rápidos para payloads, lojas e apps do PS5.',
-            start_url: window.location.href,
-            display: 'standalone',
-            background_color: '#060A13',
-            theme_color: '#060A13',
-            icons: [
-              ...(icon192 ? [{ src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' }] : []),
-              ...(icon512 ? [{ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] : []),
-            ],
-          };
-
-          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-          const manifestUrl = URL.createObjectURL(manifestBlob);
-          const manifestLink = document.getElementById('pwaManifestLink');
-          if (manifestLink) manifestLink.href = manifestUrl;
         } catch (err) {
           // Falha silenciosa em ambientes restritos
         }
@@ -1958,7 +1884,7 @@
       }
 
       async function triggerNativeInstallOrTutorial() {
-        // Se o Chrome/Edge disponibilizou o prompt nativo, força a janela de instalação imediatamente!
+        // Se o Chrome/Edge disponibilizou o prompt nativo, força a janela de instalação imediatamente
         if (deferredInstallPrompt) {
           try {
             deferredInstallPrompt.prompt();
@@ -2020,6 +1946,8 @@
         renderCards();
       }
 
+      // ==================== RESOLUÇÃO DE LINKS E PORTAS ====================
+
       /**
        * Limpa o IP digitado pelo usuário (remove http://, barras e espaços).
        */
@@ -2060,7 +1988,7 @@
           return { href: `http://${ip}`, display: ip, isLocal: true, hostname: ip };
         }
 
-        // Caso 1: Apenas porta ou porta com caminho (ex: "8080", ":9090", "8080/payloads", ":8080/index.html")
+        // Caso 1: Apenas porta ou porta com caminho (ex: "8080", ":9090", "8080/payloads")
         const portMatch = cleaned.match(/^:?(\d{1,5})(\/.*)?$/);
         if (portMatch) {
           const port = portMatch[1];
@@ -2085,7 +2013,6 @@
 
         // Caso 3: URL completa ou domínio/IP
         const hasProtocol = /^https?:\/\//i.test(cleaned);
-        // Se começar com IP local sem protocolo, usa http://; caso contrário https://
         const startsWithLocalIp = /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[0-1])\.|127\.|localhost)/i.test(cleaned);
         const urlCandidate = hasProtocol ? cleaned : (startsWithLocalIp ? `http://${cleaned}` : `https://${cleaned}`);
 
@@ -2093,7 +2020,7 @@
           const parsed = new URL(urlCandidate);
           const local = isLocalHostname(parsed.hostname);
 
-          // Se for um IP local (ex: 192.168.x.x), substitui automaticamente pelo IP atual do PS5!
+          // Se for um IP local (ex: 192.168.x.x), substitui automaticamente pelo IP atual do PS5
           if (local) {
             const portPart = parsed.port ? `:${parsed.port}` : '';
             const pathPart = (parsed.pathname && parsed.pathname !== '/') ? parsed.pathname : '';
@@ -2176,7 +2103,6 @@
           if (savedLinks) {
             const parsed = JSON.parse(savedLinks);
             if (Array.isArray(parsed)) {
-              // Atualiza ícones padrão recém-adicionados nos exemplos iniciais sem sobrescrever ícones personalizados do usuário
               const defaultIconMap = Object.fromEntries(
                 DEFAULT_LINKS.filter((d) => d.customIcon).map((d) => [d.id, d.customIcon])
               );
@@ -2274,7 +2200,6 @@
 
       /**
        * Constrói o HTML do ícone principal do card.
-       * Prioridade:
        * 1) URL de ícone personalizado (se fornecida)
        * 2) Favicon externo (somente se NÃO for IP local; fallback silencioso para SVG da categoria)
        * 3) Ícone SVG da categoria
@@ -2300,8 +2225,7 @@
           `;
         }
 
-        // 2. Site externo: tenta puxar favicon público com fallback silencioso para o SVG da categoria
-        // Nunca faz requisição de favicon para IPs locais!
+        // 2. Site externo: puxa favicon público com fallback silencioso para o SVG da categoria
         if (!resolved.isLocal && resolved.hostname) {
           const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(resolved.hostname)}&sz=64`;
           return `
@@ -2326,12 +2250,8 @@
         `;
       }
 
-      /**
-       * Pequeno ícone ao lado do endereço exibido no card.
-       */
       function buildAddressPrefixIcon(resolved) {
         if (resolved.isLocal) {
-          // Ícone de rede local / console
           return `<svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
         }
         return `<svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
@@ -2408,7 +2328,7 @@
                   </div>
                 </a>
 
-                <!-- Botão de Editar/Excluir (sempre acessível no touch e destacado no hover) -->
+                <!-- Botão de Editar/Excluir -->
                 <button
                   type="button"
                   data-edit-id="${escapeHtml(link.id)}"
@@ -2807,7 +2727,6 @@
                 throw new Error('Formato inválido');
               }
 
-              // Valida e normaliza os itens importados
               const validCategories = ['payloads', 'lojas', 'apps'];
               const sanitizedLinks = importedLinks
                 .filter((item) => item && typeof item.rawInput === 'string')
