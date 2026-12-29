@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR" class="dark" data-theme="midnight">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -29,27 +29,320 @@
             sans: ['Inter', 'Noto Sans Arabic', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            bgMain: '#060A13',
-            bgCard: '#0F1624',
-            bgInput: '#0A101D',
-            borderSubtle: '#1E293B',
-            catPayload: '#3B82F6',
-            catLoja: '#10B981',
-            catApp: '#EC4899',
+            bgMain: 'var(--bg-main)',
+            bgCard: 'var(--bg-card)',
+            bgInput: 'var(--bg-input)',
+            borderSubtle: 'var(--border-subtle)',
+            catPayload: 'var(--cat-payload)',
+            catLoja: 'var(--cat-loja)',
+            catApp: 'var(--cat-app)',
           },
         },
       },
     };
   </script>
+
+  <!-- ==================== TEMAS DE CORES (CSS VARIABLES) ==================== -->
+  <style>
+    :root,
+    html[data-theme="midnight"] {
+      color-scheme: dark;
+      --bg-main: #060A13;
+      --bg-header: rgba(6, 10, 19, 0.90);
+      --bg-card: #0F1624;
+      --bg-card-hover: #131C2E;
+      --bg-input: #0A101D;
+      --bg-pill: #1E293B;
+      --bg-pill-hover: #334155;
+      --bg-backdrop: rgba(0, 0, 0, 0.70);
+      --border-subtle: #1E293B;
+      --border-hover: rgba(100, 116, 139, 0.80);
+      --border-dashed: #475569;
+      --text-primary: #FFFFFF;
+      --text-body: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --accent-border: rgba(59, 130, 246, 0.35);
+      --accent-text: #93C5FD;
+      --accent-ring: rgba(59, 130, 246, 0.25);
+      --accent-shadow: rgba(59, 130, 246, 0.25);
+      --cat-payload: #3B82F6;
+      --cat-payload-bg: rgba(59, 130, 246, 0.15);
+      --cat-payload-border: rgba(59, 130, 246, 0.20);
+      --cat-loja: #10B981;
+      --cat-loja-bg: rgba(16, 185, 129, 0.15);
+      --cat-loja-border: rgba(16, 185, 129, 0.20);
+      --cat-app: #EC4899;
+      --cat-app-bg: rgba(236, 72, 153, 0.15);
+      --cat-app-border: rgba(236, 72, 153, 0.20);
+      --badge-emerald-bg: rgba(16, 185, 129, 0.12);
+      --badge-emerald-text: #34D399;
+      --badge-local-bg: rgba(30, 41, 59, 0.90);
+      --badge-local-text: #94A3B8;
+      --kofi-bg: rgba(255, 94, 91, 0.10);
+      --kofi-bg-hover: rgba(255, 94, 91, 0.20);
+      --kofi-border: rgba(255, 94, 91, 0.30);
+      --kofi-text: #FF8582;
+      --danger-text: #F87171;
+      --danger-box-text: #FECACA;
+      --warn-box-text: #FDE68A;
+      --info-box-text: #BFDBFE;
+      --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.35), 0 8px 10px -6px rgba(0, 0, 0, 0.25);
+      --form-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.20);
+      --toast-success-text: #D1FAE5;
+      --toast-info-text: #DBEAFE;
+      --toast-error-text: #FEE2E2;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg-main: #F1F5F9;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F8FAFC;
+      --bg-input: #F1F5F9;
+      --bg-pill: #E2E8F0;
+      --bg-pill-hover: #CBD5E1;
+      --bg-backdrop: rgba(15, 23, 42, 0.45);
+      --border-subtle: #D8E0EA;
+      --border-hover: #94A3B8;
+      --border-dashed: #94A3B8;
+      --text-primary: #0F172A;
+      --text-body: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --accent-border: rgba(37, 99, 235, 0.30);
+      --accent-text: #1D4ED8;
+      --accent-ring: rgba(37, 99, 235, 0.20);
+      --accent-shadow: rgba(37, 99, 235, 0.22);
+      --cat-payload: #1D4ED8;
+      --cat-payload-bg: rgba(29, 78, 216, 0.10);
+      --cat-payload-border: rgba(29, 78, 216, 0.22);
+      --cat-loja: #047857;
+      --cat-loja-bg: rgba(4, 120, 87, 0.10);
+      --cat-loja-border: rgba(4, 120, 87, 0.22);
+      --cat-app: #BE185D;
+      --cat-app-bg: rgba(190, 24, 93, 0.10);
+      --cat-app-border: rgba(190, 24, 93, 0.22);
+      --badge-emerald-bg: rgba(5, 150, 105, 0.12);
+      --badge-emerald-text: #047857;
+      --badge-local-bg: #E2E8F0;
+      --badge-local-text: #475569;
+      --kofi-bg: rgba(255, 94, 91, 0.10);
+      --kofi-bg-hover: rgba(255, 94, 91, 0.18);
+      --kofi-border: rgba(220, 38, 38, 0.25);
+      --kofi-text: #C82F2C;
+      --danger-text: #B91C1C;
+      --danger-box-text: #991B1B;
+      --warn-box-text: #92400E;
+      --info-box-text: #1E40AF;
+      --card-shadow-hover: 0 14px 24px -6px rgba(15, 23, 42, 0.10), 0 4px 8px -4px rgba(15, 23, 42, 0.06);
+      --form-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.06);
+      --toast-success-text: #065F46;
+      --toast-info-text: #1E40AF;
+      --toast-error-text: #991B1B;
+    }
+
+    html[data-theme="oled"] {
+      color-scheme: dark;
+      --bg-main: #000000;
+      --bg-header: rgba(0, 0, 0, 0.92);
+      --bg-card: #0A0A0E;
+      --bg-card-hover: #13131A;
+      --bg-input: #050508;
+      --bg-pill: #1C1C26;
+      --bg-pill-hover: #2A2A38;
+      --bg-backdrop: rgba(0, 0, 0, 0.80);
+      --border-subtle: #20202A;
+      --border-hover: #424256;
+      --border-dashed: #424256;
+      --text-primary: #FFFFFF;
+      --text-body: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent: #06B6D4;
+      --accent-hover: #0891B2;
+      --accent-soft: rgba(6, 182, 212, 0.15);
+      --accent-border: rgba(6, 182, 212, 0.38);
+      --accent-text: #67E8F9;
+      --accent-ring: rgba(6, 182, 212, 0.25);
+      --accent-shadow: rgba(6, 182, 212, 0.22);
+      --cat-payload: #22D3EE;
+      --cat-payload-bg: rgba(34, 211, 238, 0.13);
+      --cat-payload-border: rgba(34, 211, 238, 0.22);
+      --cat-loja: #34D399;
+      --cat-loja-bg: rgba(52, 211, 153, 0.13);
+      --cat-loja-border: rgba(52, 211, 153, 0.22);
+      --cat-app: #F472B6;
+      --cat-app-bg: rgba(244, 114, 182, 0.13);
+      --cat-app-border: rgba(244, 114, 182, 0.22);
+      --badge-emerald-bg: rgba(16, 185, 129, 0.14);
+      --badge-emerald-text: #34D399;
+      --badge-local-bg: #18181F;
+      --badge-local-text: #A1A1AA;
+      --kofi-bg: rgba(255, 94, 91, 0.10);
+      --kofi-bg-hover: rgba(255, 94, 91, 0.20);
+      --kofi-border: rgba(255, 94, 91, 0.30);
+      --kofi-text: #FF8582;
+      --danger-text: #F87171;
+      --danger-box-text: #FECACA;
+      --warn-box-text: #FDE68A;
+      --info-box-text: #A5F3FC;
+      --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.70), 0 0 0 1px rgba(34, 211, 238, 0.25);
+      --form-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.65);
+      --toast-success-text: #D1FAE5;
+      --toast-info-text: #CFFAFE;
+      --toast-error-text: #FEE2E2;
+    }
+
+    html[data-theme="cosmic"] {
+      color-scheme: dark;
+      --bg-main: #0C0818;
+      --bg-header: rgba(12, 8, 24, 0.90);
+      --bg-card: #150F28;
+      --bg-card-hover: #1E1638;
+      --bg-input: #0F0A1E;
+      --bg-pill: #2A1F4B;
+      --bg-pill-hover: #3B2C66;
+      --bg-backdrop: rgba(8, 4, 18, 0.75);
+      --border-subtle: #2E2252;
+      --border-hover: #5E469E;
+      --border-dashed: #543D8E;
+      --text-primary: #FAF5FF;
+      --text-body: #F3E8FF;
+      --text-secondary: #B4A5D9;
+      --text-muted: #8271AD;
+      --accent: #9333EA;
+      --accent-hover: #7E22CE;
+      --accent-soft: rgba(168, 85, 247, 0.18);
+      --accent-border: rgba(168, 85, 247, 0.40);
+      --accent-text: #D8B4FE;
+      --accent-ring: rgba(168, 85, 247, 0.25);
+      --accent-shadow: rgba(147, 51, 234, 0.30);
+      --cat-payload: #60A5FA;
+      --cat-payload-bg: rgba(96, 165, 250, 0.15);
+      --cat-payload-border: rgba(96, 165, 250, 0.22);
+      --cat-loja: #34D399;
+      --cat-loja-bg: rgba(52, 211, 153, 0.15);
+      --cat-loja-border: rgba(52, 211, 153, 0.22);
+      --cat-app: #F472B6;
+      --cat-app-bg: rgba(244, 114, 182, 0.15);
+      --cat-app-border: rgba(244, 114, 182, 0.22);
+      --badge-emerald-bg: rgba(16, 185, 129, 0.14);
+      --badge-emerald-text: #34D399;
+      --badge-local-bg: #2A1F4B;
+      --badge-local-text: #C4B5FD;
+      --kofi-bg: rgba(255, 94, 91, 0.12);
+      --kofi-bg-hover: rgba(255, 94, 91, 0.22);
+      --kofi-border: rgba(255, 94, 91, 0.32);
+      --kofi-text: #FF8F8C;
+      --danger-text: #FB7185;
+      --danger-box-text: #FECDD3;
+      --warn-box-text: #FDE68A;
+      --info-box-text: #E9D5FF;
+      --card-shadow-hover: 0 20px 25px -5px rgba(10, 4, 24, 0.55), 0 0 0 1px rgba(168, 85, 247, 0.30);
+      --form-shadow: 0 20px 25px -5px rgba(8, 4, 18, 0.35);
+      --toast-success-text: #D1FAE5;
+      --toast-info-text: #F3E8FF;
+      --toast-error-text: #FFE4E6;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-body);
+      transition: background-color 0.2s ease, color 0.15s ease;
+    }
+
+    header,
+    footer,
+    section,
+    article,
+    input,
+    select,
+    button {
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    input::placeholder {
+      color: var(--text-muted);
+    }
+
+    select option {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .themed-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-ring);
+    }
+
+    .shortcut-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-subtle);
+    }
+
+    .shortcut-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .shortcut-card:hover .card-title {
+      color: var(--accent-text);
+    }
+
+    .cat-icon-payloads {
+      background-color: var(--cat-payload-bg);
+      color: var(--cat-payload);
+      border-color: var(--cat-payload-border);
+    }
+    .cat-icon-lojas {
+      background-color: var(--cat-loja-bg);
+      color: var(--cat-loja);
+      border-color: var(--cat-loja-border);
+    }
+    .cat-icon-apps {
+      background-color: var(--cat-app-bg);
+      color: var(--cat-app);
+      border-color: var(--cat-app-border);
+    }
+
+    .cat-badge-payloads { color: var(--cat-payload); }
+    .cat-badge-lojas { color: var(--cat-loja); }
+    .cat-badge-apps { color: var(--cat-app); }
+
+    .kofi-top-btn {
+      background-color: var(--kofi-bg);
+      border-color: var(--kofi-border);
+      color: var(--kofi-text);
+    }
+    .kofi-top-btn:hover {
+      background-color: var(--kofi-bg-hover);
+      color: var(--text-primary);
+    }
+
+    /* Scrollbar discreta acompanhando o tema */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+  </style>
 </head>
-<body class="bg-[#060A13] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-500/30 selection:text-blue-200 overflow-x-hidden">
+<body class="font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- ==================== CABEÇALHO ==================== -->
-  <header class="sticky top-0 z-30 bg-[#060A13]/90 backdrop-blur-md border-b border-[#1E293B]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b border-[var(--border-subtle)] bg-[var(--bg-header)]">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Logo Central PS5 (usa ./icon.png no GitHub Pages com fallback automático para SVG) -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shrink-0 shadow-lg shadow-blue-600/20 overflow-hidden">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[var(--accent)] flex items-center justify-center shrink-0 overflow-hidden" style="box-shadow: 0 10px 15px -3px var(--accent-shadow);">
           <img
             src="./icon.png"
             alt="Central PS5"
@@ -58,35 +351,31 @@
           />
           <!-- Ícone geométrico fallback (exibido caso icon.png não exista no ambiente) -->
           <svg class="hidden w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <!-- Triângulo (topo esquerdo) -->
             <path d="M7 4.5 L9.8 9.2 H4.2 Z" />
-            <!-- Círculo (topo direito) -->
             <circle cx="17" cy="7" r="2.5" />
-            <!-- X (baixo esquerdo) -->
             <path d="M4.8 14.8 L9.2 19.2 M9.2 14.8 L4.8 19.2" />
-            <!-- Quadrado (baixo direito) -->
             <rect x="14.6" y="14.6" width="4.8" height="4.8" rx="0.6" />
           </svg>
         </div>
-        <span class="text-base sm:text-lg font-bold tracking-tight text-white truncate">Central PS5</span>
+        <span class="text-sm sm:text-lg font-bold tracking-tight text-[var(--text-primary)] truncate">Central PS5</span>
       </div>
 
       <!-- Ações e Status do Cabeçalho -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <!-- Badge clicável do IP atual do PS5 -->
         <button
           id="headerIpBadge"
           type="button"
           title="Clique para editar o IP do PS5"
-          class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0F1624] border border-[#1E293B] hover:border-blue-500/50 text-xs font-medium text-slate-300 transition-colors cursor-pointer"
+          class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-secondary)] cursor-pointer"
         >
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="text-slate-400">PS5:</span>
-          <span id="headerIpText" dir="ltr" class="font-mono text-slate-100">192.168.0.73</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-[var(--text-secondary)]">PS5:</span>
+          <span id="headerIpText" dir="ltr" class="font-mono text-[var(--text-primary)]">192.168.0.73</span>
         </button>
 
         <!-- Contador de links salvos -->
-        <span id="totalLinksHeader" class="hidden md:inline-block text-xs sm:text-sm text-slate-400 font-medium whitespace-nowrap">
+        <span id="totalLinksHeader" class="hidden md:inline-block text-xs sm:text-sm text-[var(--text-secondary)] font-medium whitespace-nowrap">
           9 links salvos
         </span>
 
@@ -94,7 +383,7 @@
         <button
           id="installAppBtn"
           type="button"
-          class="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/35 text-xs font-semibold text-blue-300 hover:text-white transition-colors cursor-pointer shrink-0"
+          class="inline-flex items-center justify-center gap-1.5 h-9 w-9 sm:w-auto sm:px-3 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] hover:brightness-110 text-xs font-semibold text-[var(--accent-text)] cursor-pointer shrink-0"
           aria-label="Instalar como aplicativo"
         >
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -112,7 +401,7 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Ko-fi"
-          class="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-[#FF5E5B]/10 hover:bg-[#FF5E5B]/20 border border-[#FF5E5B]/30 text-xs font-semibold text-[#FF8582] hover:text-white transition-colors shrink-0"
+          class="kofi-top-btn inline-flex items-center justify-center gap-1.5 h-9 w-9 sm:w-auto sm:px-3 rounded-xl border text-xs font-semibold shrink-0"
         >
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
@@ -126,7 +415,7 @@
 
         <!-- Seletor de Idioma (PT / EN / ES / AR / FR / DE / RU / IT) -->
         <div class="relative inline-flex items-center">
-          <svg class="w-3.5 h-3.5 text-slate-400 absolute start-2.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="w-3.5 h-3.5 text-[var(--text-secondary)] absolute start-2 sm:start-2.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="2" y1="12" x2="22" y2="12"></line>
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
@@ -134,7 +423,7 @@
           <select
             id="langSelector"
             aria-label="Selecionar idioma"
-            class="appearance-none h-9 ps-7 pe-6 rounded-xl bg-[#0F1624] hover:bg-slate-800 border border-[#1E293B] focus:border-blue-500 outline-none text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
+            class="themed-input appearance-none h-9 w-[58px] sm:w-auto ps-6 sm:ps-7 pe-5 sm:pe-6 rounded-xl bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] outline-none text-xs font-semibold text-[var(--text-body)] cursor-pointer"
           >
             <option value="pt">PT</option>
             <option value="en">EN</option>
@@ -145,19 +434,99 @@
             <option value="ru">RU</option>
             <option value="it">IT</option>
           </select>
-          <svg class="w-3 h-3 text-slate-400 absolute end-2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="w-3 h-3 text-[var(--text-secondary)] absolute end-1.5 sm:end-2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
+        </div>
+
+        <!-- Seletor de Tema (Midnight / Light / OLED / Cosmic) -->
+        <div id="themeMenuWrapper" class="relative inline-flex items-center">
+          <button
+            id="themeMenuBtn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Selecionar tema de cores"
+            class="inline-flex items-center justify-center gap-1.5 h-9 w-9 sm:w-auto sm:px-2.5 rounded-xl bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-body)] cursor-pointer shrink-0"
+          >
+            <svg class="w-4 h-4 text-[var(--accent)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+            </svg>
+            <span data-i18n="themeBtnLabel" class="hidden xl:inline">Tema</span>
+          </button>
+
+          <!-- Dropdown dos 4 temas -->
+          <div
+            id="themeMenuDropdown"
+            role="menu"
+            class="hidden absolute end-0 top-11 z-40 w-48 rounded-2xl p-1.5 shadow-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]"
+          >
+            <button
+              type="button"
+              role="menuitem"
+              data-theme-choice="midnight"
+              class="theme-option-btn w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-[var(--text-body)] hover:bg-[var(--bg-pill)] cursor-pointer"
+            >
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="w-4 h-4 rounded-full border border-[var(--border-hover)] shrink-0" style="background: linear-gradient(135deg, #060A13 50%, #3B82F6 50%);"></span>
+                <span data-i18n="themeMidnight" class="truncate">Midnight (Padrão)</span>
+              </span>
+              <svg class="theme-check w-3.5 h-3.5 text-[var(--accent)] shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+
+            <button
+              type="button"
+              role="menuitem"
+              data-theme-choice="light"
+              class="theme-option-btn w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-[var(--text-body)] hover:bg-[var(--bg-pill)] cursor-pointer"
+            >
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="w-4 h-4 rounded-full border border-[var(--border-hover)] shrink-0" style="background: linear-gradient(135deg, #F1F5F9 50%, #2563EB 50%);"></span>
+                <span data-i18n="themeLight" class="truncate">Claro (Light)</span>
+              </span>
+              <svg class="theme-check w-3.5 h-3.5 text-[var(--accent)] shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+
+            <button
+              type="button"
+              role="menuitem"
+              data-theme-choice="oled"
+              class="theme-option-btn w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-[var(--text-body)] hover:bg-[var(--bg-pill)] cursor-pointer"
+            >
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="w-4 h-4 rounded-full border border-[var(--border-hover)] shrink-0" style="background: linear-gradient(135deg, #000000 50%, #06B6D4 50%);"></span>
+                <span data-i18n="themeOled" class="truncate">OLED (Preto)</span>
+              </span>
+              <svg class="theme-check w-3.5 h-3.5 text-[var(--accent)] shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+
+            <button
+              type="button"
+              role="menuitem"
+              data-theme-choice="cosmic"
+              class="theme-option-btn w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-[var(--text-body)] hover:bg-[var(--bg-pill)] cursor-pointer"
+            >
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="w-4 h-4 rounded-full border border-[var(--border-hover)] shrink-0" style="background: linear-gradient(135deg, #0C0818 50%, #9333EA 50%);"></span>
+                <span data-i18n="themeCosmic" class="truncate">Cosmic (Roxo)</span>
+              </span>
+              <svg class="theme-check w-3.5 h-3.5 text-[var(--accent)] shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+          </div>
         </div>
 
         <!-- Botão de Backup -->
         <button
           id="openBackupBtn"
           type="button"
-          class="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-[#0F1624] hover:bg-slate-800 border border-[#1E293B] text-xs sm:text-sm font-medium text-slate-200 transition-colors cursor-pointer shrink-0"
+          class="inline-flex items-center justify-center gap-1.5 h-9 w-9 sm:w-auto sm:px-3 rounded-xl bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-subtle)] text-xs sm:text-sm font-medium text-[var(--text-body)] cursor-pointer shrink-0"
           aria-label="Abrir opções de backup"
         >
-          <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-4 h-4 text-[var(--text-secondary)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
@@ -173,20 +542,20 @@
 
     <!-- Título Principal (Hero) -->
     <section class="mb-7 sm:mb-8">
-      <h1 data-i18n="heroTitle" class="text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight text-white leading-tight">
+      <h1 data-i18n="heroTitle" class="text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight text-[var(--text-primary)] leading-tight">
         Todos os seus links, num só lugar
       </h1>
-      <p data-i18n="heroSubtitle" class="mt-2.5 text-sm sm:text-base text-slate-400 max-w-2xl">
+      <p data-i18n="heroSubtitle" class="mt-2.5 text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
         Payloads, lojas e apps. Configure o IP do seu PS5, cole um link ou apenas o número da porta e ele vira um atalho no painel.
       </p>
     </section>
 
     <!-- ==================== BARRA DE CONFIGURAÇÃO DO IP LOCAL DO PS5 ==================== -->
-    <section class="mb-5 bg-[#0F1624] border border-[#1E293B] rounded-2xl p-4 sm:px-5 sm:py-4">
+    <section class="mb-5 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl p-4 sm:px-5 sm:py-4">
       <form id="ipConfigForm" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-start sm:items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-            <svg class="w-5 h-5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <div class="w-10 h-10 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+            <svg class="w-5 h-5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
               <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
               <line x1="6" y1="6" x2="6.01" y2="6"></line>
@@ -195,14 +564,14 @@
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <label for="ps5IpInput" data-i18n="ipLabel" class="text-xs font-bold uppercase tracking-wider text-slate-300">
+              <label for="ps5IpInput" data-i18n="ipLabel" class="text-xs font-bold uppercase tracking-wider text-[var(--text-body)]">
                 IP Local do seu PS5
               </label>
-              <span data-i18n="ipAutoBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-medium">
+              <span data-i18n="ipAutoBadge" class="text-[11px] px-2 py-0.5 rounded-full font-medium" style="background-color: var(--badge-emerald-bg); color: var(--badge-emerald-text);">
                 Atualização automática
               </span>
             </div>
-            <p data-i18n="ipHelp" class="text-xs text-slate-400 mt-0.5">
+            <p data-i18n="ipHelp" class="text-xs text-[var(--text-secondary)] mt-0.5">
               Ao alterar o IP, todos os atalhos locais (ou por porta) são atualizados automaticamente.
             </p>
           </div>
@@ -217,13 +586,13 @@
               inputmode="decimal"
               placeholder="192.168.0.73"
               autocomplete="off"
-              class="w-full h-11 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm font-mono text-white placeholder-slate-500 transition-all"
+              class="themed-input w-full h-11 px-3.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] outline-none text-sm font-mono text-[var(--text-primary)]"
             />
           </div>
           <button
             type="submit"
             data-i18n="saveIpBtn"
-            class="h-11 px-4 rounded-xl bg-slate-800 hover:bg-blue-600 border border-[#1E293B] hover:border-blue-500 text-sm font-semibold text-white transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            class="h-11 px-4 rounded-xl bg-[var(--bg-pill)] hover:bg-[var(--accent)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-sm font-semibold text-[var(--text-primary)] hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
           >
             Salvar IP
           </button>
@@ -232,12 +601,12 @@
     </section>
 
     <!-- ==================== FORMULÁRIO DE CADASTRO RÁPIDO ==================== -->
-    <section class="mb-10 bg-[#0F1624] border border-[#1E293B] rounded-2xl p-4 sm:p-5 shadow-xl shadow-black/20">
+    <section class="mb-10 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl p-4 sm:p-5" style="box-shadow: var(--form-shadow);">
       <form id="addLinkForm" class="space-y-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-end">
           <!-- Campo LINK OU PORTA -->
           <div class="lg:col-span-4">
-            <label for="linkInput" data-i18n="linkFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            <label for="linkInput" data-i18n="linkFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
               Link ou Porta
             </label>
             <input
@@ -248,13 +617,13 @@
               data-i18n-placeholder="linkFieldPlaceholder"
               placeholder="Ex: 8080, :9090 ou https://superpsx.com"
               autocomplete="off"
-              class="w-full h-11 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm text-white placeholder-slate-500 transition-all"
+              class="themed-input w-full h-11 px-3.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] outline-none text-sm text-[var(--text-primary)]"
             />
           </div>
 
           <!-- Campo NOME (Opcional) -->
           <div class="lg:col-span-3">
-            <label for="nameInput" data-i18n="nameFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            <label for="nameInput" data-i18n="nameFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
               Nome
             </label>
             <input
@@ -263,20 +632,20 @@
               data-i18n-placeholder="optionalPlaceholder"
               placeholder="Opcional"
               autocomplete="off"
-              class="w-full h-11 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm text-white placeholder-slate-500 transition-all"
+              class="themed-input w-full h-11 px-3.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] outline-none text-sm text-[var(--text-primary)]"
             />
           </div>
 
           <!-- Seletor TIPO -->
           <div class="lg:col-span-3">
-            <span data-i18n="typeFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            <span data-i18n="typeFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
               Tipo
             </span>
-            <div class="grid grid-cols-3 p-1 rounded-xl bg-[#0A101D] border border-[#1E293B] h-11" role="radiogroup" aria-label="Categoria do atalho">
+            <div class="grid grid-cols-3 p-1 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] h-11" role="radiogroup" aria-label="Categoria do atalho">
               <button
                 type="button"
                 data-category="payloads"
-                class="category-selector flex items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-[#1E293B] text-white"
+                class="category-selector flex items-center justify-center gap-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--bg-pill)] text-[var(--text-primary)]"
               >
                 <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -288,7 +657,7 @@
               <button
                 type="button"
                 data-category="lojas"
-                class="category-selector flex items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200"
+                class="category-selector flex items-center justify-center gap-1.5 rounded-lg text-xs font-semibold cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
@@ -300,7 +669,7 @@
               <button
                 type="button"
                 data-category="apps"
-                class="category-selector flex items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200"
+                class="category-selector flex items-center justify-center gap-1.5 rounded-lg text-xs font-semibold cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -318,7 +687,8 @@
             <button
               type="submit"
               data-i18n="addBtn"
-              class="w-full h-11 px-5 rounded-xl bg-blue-500 hover:bg-blue-600 active:scale-[0.98] text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all cursor-pointer"
+              class="w-full h-11 px-5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] active:scale-[0.98] text-sm font-semibold text-white cursor-pointer"
+              style="box-shadow: 0 10px 15px -3px var(--accent-shadow);"
             >
               Adicionar
             </button>
@@ -326,15 +696,15 @@
         </div>
 
         <!-- Linha auxiliar: prévia inteligente + campo opcional de ícone -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-[#1E293B]/60">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[var(--border-subtle)]">
           <!-- Prévia do link resolvido -->
-          <div id="linkPreviewHint" class="text-xs text-slate-400 flex items-center gap-1.5 min-h-[20px]"></div>
+          <div id="linkPreviewHint" class="text-xs text-[var(--text-secondary)] flex items-center gap-1.5 min-h-[20px]"></div>
 
           <!-- Toggle para mostrar campo de URL de ícone personalizado -->
           <button
             id="toggleIconFieldBtn"
             type="button"
-            class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-blue-400 transition-colors self-start sm:self-auto cursor-pointer"
+            class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] self-start sm:self-auto cursor-pointer"
           >
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
@@ -347,7 +717,7 @@
 
         <!-- Campo expansível de URL de ícone personalizado -->
         <div id="customIconContainer" class="hidden pt-1">
-          <label for="iconUrlInput" data-i18n="customIconLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+          <label for="iconUrlInput" data-i18n="customIconLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
             URL da Imagem do Ícone (Opcional)
           </label>
           <input
@@ -357,59 +727,59 @@
             data-i18n-placeholder="customIconPlaceholder"
             placeholder="https://exemplo.com/icone.png — deixe vazio para usar o favicon ou ícone da categoria"
             autocomplete="off"
-            class="w-full h-10 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm text-white placeholder-slate-500 transition-all"
+            class="themed-input w-full h-10 px-3.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] outline-none text-sm text-[var(--text-primary)]"
           />
         </div>
       </form>
     </section>
 
     <!-- ==================== ABAS DE FILTRO + BUSCA ==================== -->
-    <section class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1E293B] pb-3">
+    <section class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
       <!-- Abas -->
       <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-1 md:pb-0 -mb-[13px]" role="tablist" aria-label="Filtrar por categoria">
         <button
           type="button"
           data-filter="all"
-          class="filter-tab relative px-3 py-3 text-sm font-semibold text-white border-b-2 border-blue-500 whitespace-nowrap transition-colors cursor-pointer flex items-center gap-2"
+          class="filter-tab relative px-3 py-3 text-sm font-semibold text-[var(--text-primary)] border-b-2 border-[var(--accent)] whitespace-nowrap cursor-pointer flex items-center gap-2"
         >
           <span data-i18n="filterAll">Todos</span>
-          <span id="count-all" class="text-xs font-medium text-slate-400">0</span>
+          <span id="count-all" class="text-xs font-medium text-[var(--text-muted)]">0</span>
         </button>
 
         <button
           type="button"
           data-filter="payloads"
-          class="filter-tab relative px-3 py-3 text-sm font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent whitespace-nowrap transition-colors cursor-pointer flex items-center gap-2"
+          class="filter-tab relative px-3 py-3 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] border-b-2 border-transparent whitespace-nowrap cursor-pointer flex items-center gap-2"
         >
-          <span class="w-2 h-2 rounded-full bg-[#3B82F6]"></span>
+          <span class="w-2 h-2 rounded-full" style="background-color: var(--cat-payload);"></span>
           <span data-i18n="catPayloads">Payloads</span>
-          <span id="count-payloads" class="text-xs font-medium text-slate-500">0</span>
+          <span id="count-payloads" class="text-xs font-medium text-[var(--text-muted)]">0</span>
         </button>
 
         <button
           type="button"
           data-filter="lojas"
-          class="filter-tab relative px-3 py-3 text-sm font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent whitespace-nowrap transition-colors cursor-pointer flex items-center gap-2"
+          class="filter-tab relative px-3 py-3 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] border-b-2 border-transparent whitespace-nowrap cursor-pointer flex items-center gap-2"
         >
-          <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+          <span class="w-2 h-2 rounded-full" style="background-color: var(--cat-loja);"></span>
           <span data-i18n="catLojas">Lojas</span>
-          <span id="count-lojas" class="text-xs font-medium text-slate-500">0</span>
+          <span id="count-lojas" class="text-xs font-medium text-[var(--text-muted)]">0</span>
         </button>
 
         <button
           type="button"
           data-filter="apps"
-          class="filter-tab relative px-3 py-3 text-sm font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent whitespace-nowrap transition-colors cursor-pointer flex items-center gap-2"
+          class="filter-tab relative px-3 py-3 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] border-b-2 border-transparent whitespace-nowrap cursor-pointer flex items-center gap-2"
         >
-          <span class="w-2 h-2 rounded-full bg-[#EC4899]"></span>
+          <span class="w-2 h-2 rounded-full" style="background-color: var(--cat-app);"></span>
           <span data-i18n="catApps">Apps</span>
-          <span id="count-apps" class="text-xs font-medium text-slate-500">0</span>
+          <span id="count-apps" class="text-xs font-medium text-[var(--text-muted)]">0</span>
         </button>
       </div>
 
       <!-- Campo de Busca -->
       <div class="relative w-full md:w-64 shrink-0">
-        <svg class="w-4 h-4 text-slate-500 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="w-4 h-4 text-[var(--text-muted)] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
@@ -419,7 +789,7 @@
           data-i18n-placeholder="searchPlaceholder"
           placeholder="Buscar..."
           autocomplete="off"
-          class="w-full h-10 ps-10 pe-4 rounded-xl bg-[#0F1624] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm text-white placeholder-slate-500 transition-all"
+          class="themed-input w-full h-10 ps-10 pe-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] outline-none text-sm text-[var(--text-primary)]"
         />
       </div>
     </section>
@@ -436,16 +806,16 @@
       <!-- Estado vazio (busca sem resultado ou lista vazia) -->
       <div
         id="emptyState"
-        class="hidden text-center py-16 px-4 bg-[#0F1624]/60 border border-dashed border-[#1E293B] rounded-2xl"
+        class="hidden text-center py-16 px-4 bg-[var(--bg-card)] border border-dashed border-[var(--border-dashed)] rounded-2xl"
       >
-        <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-slate-800/80 flex items-center justify-center text-slate-400">
+        <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-[var(--bg-pill)] flex items-center justify-center text-[var(--text-secondary)]">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
         </div>
-        <h3 data-i18n="emptyTitle" class="text-base font-semibold text-white">Nenhum atalho encontrado</h3>
-        <p data-i18n="emptySubtitle" class="text-sm text-slate-400 mt-1 max-w-md mx-auto">
+        <h3 data-i18n="emptyTitle" class="text-base font-semibold text-[var(--text-primary)]">Nenhum atalho encontrado</h3>
+        <p data-i18n="emptySubtitle" class="text-sm text-[var(--text-secondary)] mt-1 max-w-md mx-auto">
           Tente limpar a busca, trocar de aba ou adicione um novo link acima.
         </p>
       </div>
@@ -453,12 +823,12 @@
   </main>
 
   <!-- ==================== RODAPÉ COM APOIO KO-FI ==================== -->
-  <footer class="border-t border-[#1E293B]/60 py-7 mt-10">
+  <footer class="border-t border-[var(--border-subtle)] py-7 mt-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
       <!-- Banner de agradecimento / apoio no Ko-fi -->
-      <div class="bg-[#0F1624] border border-[#1E293B] rounded-2xl p-4 sm:px-5 sm:py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl p-4 sm:px-5 sm:py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="flex items-start sm:items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-[#FF5E5B]/15 border border-[#FF5E5B]/25 flex items-center justify-center text-[#FF8582] shrink-0">
+          <div class="kofi-top-btn w-10 h-10 rounded-xl border flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
               <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
@@ -468,10 +838,10 @@
             </svg>
           </div>
           <div>
-            <p data-i18n="supportBannerTitle" class="text-sm font-semibold text-white">
+            <p data-i18n="supportBannerTitle" class="text-sm font-semibold text-[var(--text-primary)]">
               Essa ferramenta te ajudou?
             </p>
-            <p data-i18n="supportBannerText" class="text-xs text-slate-400 mt-0.5">
+            <p data-i18n="supportBannerText" class="text-xs text-[var(--text-secondary)] mt-0.5">
               Se quiser agradecer pela solução e apoiar o criador, considere enviar uma contribuição no Ko-fi.
             </p>
           </div>
@@ -481,7 +851,7 @@
           href="https://ko-fi.com/victorlemes"
           target="_blank"
           rel="noopener noreferrer"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5E5B] hover:bg-[#ff4743] active:scale-[0.98] text-xs sm:text-sm font-semibold text-white shadow-lg shadow-[#FF5E5B]/20 transition-all whitespace-nowrap shrink-0"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5E5B] hover:bg-[#ff4743] active:scale-[0.98] text-xs sm:text-sm font-semibold text-white shadow-lg shadow-[#FF5E5B]/20 whitespace-nowrap shrink-0"
         >
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -491,19 +861,19 @@
       </div>
 
       <!-- Linha inferior de informações -->
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
         <span data-i18n="footerNote">Central PS5 — Salvo localmente no seu navegador.</span>
-        <span class="lg:hidden font-mono text-slate-400"><span data-i18n="currentIpLabel">IP atual</span>: <strong id="footerIpText" dir="ltr" class="text-slate-200">192.168.0.73</strong></span>
+        <span class="lg:hidden font-mono text-[var(--text-secondary)]"><span data-i18n="currentIpLabel">IP atual</span>: <strong id="footerIpText" dir="ltr" class="text-[var(--text-primary)]">192.168.0.73</strong></span>
       </div>
     </div>
   </footer>
 
   <!-- ==================== MODAL: EDITAR / EXCLUIR ATALHO ==================== -->
-  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
-    <div class="w-full max-w-md bg-[#0F1624] border border-[#1E293B] rounded-2xl shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-[#1E293B] flex items-center justify-between">
-        <h2 id="editModalTitle" data-i18n="editModalTitle" class="text-base font-bold text-white">Editar Atalho</h2>
-        <button id="closeEditModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Fechar modal">
+  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 backdrop-blur-sm" style="background-color: var(--bg-backdrop);" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="w-full max-w-md bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
+        <h2 id="editModalTitle" data-i18n="editModalTitle" class="text-base font-bold text-[var(--text-primary)]">Editar Atalho</h2>
+        <button id="closeEditModalBtn" type="button" class="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-pill)] cursor-pointer" aria-label="Fechar modal">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -515,19 +885,19 @@
         <input type="hidden" id="editLinkId" />
 
         <div>
-          <label for="editNameInput" data-i18n="nameFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+          <label for="editNameInput" data-i18n="nameFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
             Nome
           </label>
           <input
             id="editNameInput"
             type="text"
             required
-            class="w-full h-11 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm text-white"
+            class="themed-input w-full h-11 px-3.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] outline-none text-sm text-[var(--text-primary)]"
           />
         </div>
 
         <div>
-          <label for="editRawInput" data-i18n="linkFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+          <label for="editRawInput" data-i18n="linkFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
             Link ou Porta
           </label>
           <input
@@ -537,24 +907,24 @@
             required
             data-i18n-placeholder="editLinkPlaceholder"
             placeholder="Ex: 8080, :9090 ou https://..."
-            class="w-full h-11 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm font-mono text-white"
+            class="themed-input w-full h-11 px-3.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] outline-none text-sm font-mono text-[var(--text-primary)]"
           />
-          <p id="editResolvedPreview" class="text-[11px] text-slate-400 mt-1.5 font-mono truncate"></p>
+          <p id="editResolvedPreview" class="text-[11px] text-[var(--text-secondary)] mt-1.5 font-mono truncate"></p>
         </div>
 
         <div>
-          <span data-i18n="typeFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+          <span data-i18n="typeFieldLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
             Tipo
           </span>
-          <div class="grid grid-cols-3 p-1 rounded-xl bg-[#0A101D] border border-[#1E293B] h-11">
-            <button type="button" data-edit-cat="payloads" data-i18n="catPayloads" class="edit-cat-btn rounded-lg text-xs font-semibold transition-all cursor-pointer">Payloads</button>
-            <button type="button" data-edit-cat="lojas" data-i18n="catLojas" class="edit-cat-btn rounded-lg text-xs font-semibold transition-all cursor-pointer">Lojas</button>
-            <button type="button" data-edit-cat="apps" data-i18n="catApps" class="edit-cat-btn rounded-lg text-xs font-semibold transition-all cursor-pointer">Apps</button>
+          <div class="grid grid-cols-3 p-1 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] h-11">
+            <button type="button" data-edit-cat="payloads" data-i18n="catPayloads" class="edit-cat-btn rounded-lg text-xs font-semibold cursor-pointer">Payloads</button>
+            <button type="button" data-edit-cat="lojas" data-i18n="catLojas" class="edit-cat-btn rounded-lg text-xs font-semibold cursor-pointer">Lojas</button>
+            <button type="button" data-edit-cat="apps" data-i18n="catApps" class="edit-cat-btn rounded-lg text-xs font-semibold cursor-pointer">Apps</button>
           </div>
         </div>
 
         <div>
-          <label for="editIconInput" data-i18n="editIconLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+          <label for="editIconInput" data-i18n="editIconLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
             URL do Ícone Personalizado (Opcional)
           </label>
           <input
@@ -562,13 +932,13 @@
             type="url"
             dir="ltr"
             placeholder="https://exemplo.com/icone.png"
-            class="w-full h-11 px-3.5 rounded-xl bg-[#0A101D] border border-[#1E293B] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm text-white placeholder-slate-500"
+            class="themed-input w-full h-11 px-3.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)] outline-none text-sm text-[var(--text-primary)]"
           />
         </div>
 
         <!-- Confirmação inline de exclusão -->
         <div id="deleteConfirmBox" class="hidden p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 space-y-2.5">
-          <p data-i18n="deleteConfirmText" class="text-xs text-red-200 font-medium">
+          <p data-i18n="deleteConfirmText" class="text-xs font-medium" style="color: var(--danger-box-text);">
             Tem certeza que deseja excluir este atalho?
           </p>
           <div class="flex items-center gap-2">
@@ -576,7 +946,7 @@
               id="confirmDeleteBtn"
               type="button"
               data-i18n="confirmDeleteBtn"
-              class="flex-1 h-9 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-semibold text-white transition-colors cursor-pointer"
+              class="flex-1 h-9 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-semibold text-white cursor-pointer"
             >
               Sim, excluir
             </button>
@@ -584,7 +954,7 @@
               id="cancelDeleteBtn"
               type="button"
               data-i18n="cancelBtn"
-              class="flex-1 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
+              class="flex-1 h-9 rounded-lg bg-[var(--bg-pill)] hover:bg-[var(--bg-pill-hover)] text-xs font-semibold text-[var(--text-body)] cursor-pointer"
             >
               Cancelar
             </button>
@@ -597,7 +967,8 @@
             id="triggerDeleteBtn"
             type="button"
             data-i18n="deleteBtn"
-            class="h-11 px-4 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-sm font-semibold text-red-400 transition-colors cursor-pointer"
+            class="h-11 px-4 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-sm font-semibold cursor-pointer"
+            style="color: var(--danger-text);"
           >
             Excluir
           </button>
@@ -607,14 +978,15 @@
               id="cancelEditBtn"
               type="button"
               data-i18n="cancelBtn"
-              class="h-11 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-200 transition-colors cursor-pointer"
+              class="h-11 px-4 rounded-xl bg-[var(--bg-pill)] hover:bg-[var(--bg-pill-hover)] text-sm font-semibold text-[var(--text-body)] cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               data-i18n="saveBtn"
-              class="h-11 px-5 rounded-xl bg-blue-500 hover:bg-blue-600 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-colors cursor-pointer"
+              class="h-11 px-5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-sm font-semibold text-white cursor-pointer"
+              style="box-shadow: 0 10px 15px -3px var(--accent-shadow);"
             >
               Salvar
             </button>
@@ -625,11 +997,11 @@
   </div>
 
   <!-- ==================== MODAL: BACKUP (EXPORTAR / IMPORTAR / RESTAURAR) ==================== -->
-  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
-    <div class="w-full max-w-md bg-[#0F1624] border border-[#1E293B] rounded-2xl shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-[#1E293B] flex items-center justify-between">
-        <h2 id="backupModalTitle" data-i18n="backupModalTitle" class="text-base font-bold text-white">Backup e Restauração</h2>
-        <button id="closeBackupModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Fechar modal">
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 backdrop-blur-sm" style="background-color: var(--bg-backdrop);" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="w-full max-w-md bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
+        <h2 id="backupModalTitle" data-i18n="backupModalTitle" class="text-base font-bold text-[var(--text-primary)]">Backup e Restauração</h2>
+        <button id="closeBackupModalBtn" type="button" class="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-pill)] cursor-pointer" aria-label="Fechar modal">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -638,7 +1010,7 @@
       </div>
 
       <div class="p-5 space-y-4">
-        <p data-i18n="backupDesc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+        <p data-i18n="backupDesc" class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
           Seus links e o IP do PS5 ficam salvos neste aparelho. Faça backup em JSON para levar seus atalhos para outro celular ou PC.
         </p>
 
@@ -647,7 +1019,7 @@
           <button
             id="exportJsonBtn"
             type="button"
-            class="h-11 px-3 rounded-xl bg-blue-500 hover:bg-blue-600 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            class="h-11 px-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer"
           >
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -660,7 +1032,7 @@
           <button
             id="copyJsonBtn"
             type="button"
-            class="h-11 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-[#1E293B] text-xs sm:text-sm font-semibold text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            class="h-11 px-3 rounded-xl bg-[var(--bg-pill)] hover:bg-[var(--bg-pill-hover)] border border-[var(--border-subtle)] text-xs sm:text-sm font-semibold text-[var(--text-body)] flex items-center justify-center gap-2 cursor-pointer"
           >
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -671,17 +1043,17 @@
         </div>
 
         <!-- Importar arquivo JSON -->
-        <div class="pt-3 border-t border-[#1E293B] space-y-2">
-          <span data-i18n="importLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <div class="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+          <span data-i18n="importLabel" class="block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
             Importar arquivo de backup (.json)
           </span>
           <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
           <button
             id="importJsonBtn"
             type="button"
-            class="w-full h-11 px-4 rounded-xl bg-[#0A101D] hover:bg-slate-800/80 border border-dashed border-slate-600 text-xs sm:text-sm font-semibold text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            class="w-full h-11 px-4 rounded-xl bg-[var(--bg-input)] hover:bg-[var(--bg-pill)] border border-dashed border-[var(--border-dashed)] text-xs sm:text-sm font-semibold text-[var(--text-body)] flex items-center justify-center gap-2 cursor-pointer"
           >
-            <svg class="w-4 h-4 text-blue-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-4 h-4 text-[var(--accent)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="17 8 12 3 7 8" />
               <line x1="12" y1="3" x2="12" y2="15" />
@@ -691,9 +1063,9 @@
         </div>
 
         <!-- Restaurar exemplos iniciais -->
-        <div class="pt-3 border-t border-[#1E293B] space-y-2.5">
+        <div class="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
           <div id="restoreConfirmBox" class="hidden p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5">
-            <p data-i18n="restoreConfirmText" class="text-xs text-amber-200 font-medium">
+            <p data-i18n="restoreConfirmText" class="text-xs font-medium" style="color: var(--warn-box-text);">
               Isso vai substituir seus atalhos atuais pelos 9 exemplos iniciais. Deseja continuar?
             </p>
             <div class="flex items-center gap-2">
@@ -701,7 +1073,7 @@
                 id="confirmRestoreBtn"
                 type="button"
                 data-i18n="confirmRestoreBtn"
-                class="flex-1 h-9 rounded-lg bg-amber-500 hover:bg-amber-600 text-xs font-semibold text-slate-950 transition-colors cursor-pointer"
+                class="flex-1 h-9 rounded-lg bg-amber-500 hover:bg-amber-600 text-xs font-semibold text-slate-950 cursor-pointer"
               >
                 Sim, restaurar
               </button>
@@ -709,7 +1081,7 @@
                 id="cancelRestoreBtn"
                 type="button"
                 data-i18n="cancelBtn"
-                class="flex-1 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
+                class="flex-1 h-9 rounded-lg bg-[var(--bg-pill)] hover:bg-[var(--bg-pill-hover)] text-xs font-semibold text-[var(--text-body)] cursor-pointer"
               >
                 Cancelar
               </button>
@@ -720,7 +1092,7 @@
             id="triggerRestoreBtn"
             type="button"
             data-i18n="restoreDefaultsBtn"
-            class="w-full h-10 px-4 rounded-xl bg-transparent hover:bg-slate-800/70 border border-[#1E293B] text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+            class="w-full h-10 px-4 rounded-xl bg-transparent hover:bg-[var(--bg-pill)] border border-[var(--border-subtle)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             Restaurar 9 exemplos iniciais
           </button>
@@ -730,20 +1102,20 @@
   </div>
 
   <!-- ==================== MODAL: INSTALAR COMO APP (PWA + TUTORIAL) ==================== -->
-  <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
-    <div class="w-full max-w-md bg-[#0F1624] border border-[#1E293B] rounded-2xl shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-[#1E293B] flex items-center justify-between">
+  <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 backdrop-blur-sm" style="background-color: var(--bg-backdrop);" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="w-full max-w-md bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center text-blue-400 shrink-0">
+          <div class="w-8 h-8 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent)] shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
               <line x1="12" y1="7" x2="12" y2="14"></line>
               <polyline points="9 11 12 14 15 11"></polyline>
             </svg>
           </div>
-          <h2 id="installModalTitle" data-i18n="installModalTitle" class="text-base font-bold text-white">Instalar como App</h2>
+          <h2 id="installModalTitle" data-i18n="installModalTitle" class="text-base font-bold text-[var(--text-primary)]">Instalar como App</h2>
         </div>
-        <button id="closeInstallModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Fechar modal">
+        <button id="closeInstallModalBtn" type="button" class="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-pill)] cursor-pointer" aria-label="Fechar modal">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -752,90 +1124,90 @@
       </div>
 
       <div class="p-5 space-y-4">
-        <p data-i18n="installModalDesc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+        <p data-i18n="installModalDesc" class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
           Adicione a Central PS5 à tela inicial para abrir em tela cheia como um aplicativo nativo, com acesso rápido no celular ou PC.
         </p>
 
         <!-- Botão de instalação direta (aparece quando o navegador libera o prompt nativo) -->
-        <div id="installNativeBanner" class="hidden p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 space-y-2.5">
-          <p data-i18n="installNativeReady" class="text-xs text-blue-200 font-medium">
+        <div id="installNativeBanner" class="hidden p-3.5 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] space-y-2.5">
+          <p data-i18n="installNativeReady" class="text-xs font-medium" style="color: var(--info-box-text);">
             Seu navegador suporta instalação direta com um clique:
           </p>
           <button
             id="installNativeTriggerBtn"
             type="button"
             data-i18n="installNowBtn"
-            class="w-full h-10 rounded-xl bg-blue-500 hover:bg-blue-600 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-colors cursor-pointer"
+            class="w-full h-10 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-xs sm:text-sm font-semibold text-white cursor-pointer"
           >
             Instalar agora
           </button>
         </div>
 
         <!-- Abas de tutorial por dispositivo / navegador -->
-        <div class="grid grid-cols-3 p-1 rounded-xl bg-[#0A101D] border border-[#1E293B]" role="tablist">
-          <button type="button" data-install-tab="android" class="install-tab-btn h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-[#1E293B] text-white">
+        <div class="grid grid-cols-3 p-1 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)]" role="tablist">
+          <button type="button" data-install-tab="android" class="install-tab-btn h-9 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--bg-pill)] text-[var(--text-primary)]">
             Android
           </button>
-          <button type="button" data-install-tab="ios" class="install-tab-btn h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200">
+          <button type="button" data-install-tab="ios" class="install-tab-btn h-9 rounded-lg text-xs font-semibold cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
             iPhone / iPad
           </button>
-          <button type="button" data-install-tab="desktop" class="install-tab-btn h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200">
+          <button type="button" data-install-tab="desktop" class="install-tab-btn h-9 rounded-lg text-xs font-semibold cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
             PC
           </button>
         </div>
 
         <!-- Painel Android (Chrome / Edge / Brave / Firefox) -->
-        <div id="installPanel-android" class="install-panel bg-[#0A101D] border border-[#1E293B] rounded-xl p-4 space-y-3 text-xs sm:text-sm text-slate-300">
-          <p data-i18n="installAndroidTitle" class="text-xs font-bold uppercase tracking-wider text-blue-400">Chrome, Edge, Brave ou Firefox</p>
+        <div id="installPanel-android" class="install-panel bg-[var(--bg-input)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-3 text-xs sm:text-sm text-[var(--text-body)]">
+          <p data-i18n="installAndroidTitle" class="text-xs font-bold uppercase tracking-wider" style="color: var(--cat-payload);">Chrome, Edge, Brave ou Firefox</p>
           <ol class="space-y-2.5">
             <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--cat-payload-bg); color: var(--cat-payload);">1</span>
               <span data-i18n="installAndroidStep1">Toque no menu de três pontos (⋮) no canto superior direito do navegador.</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--cat-payload-bg); color: var(--cat-payload);">2</span>
               <span data-i18n="installAndroidStep2">Escolha “Instalar app” ou “Adicionar à tela inicial”.</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--cat-payload-bg); color: var(--cat-payload);">3</span>
               <span data-i18n="installAndroidStep3">Confirme tocando em “Instalar” ou “Adicionar”.</span>
             </li>
           </ol>
         </div>
 
         <!-- Painel iOS (Safari) -->
-        <div id="installPanel-ios" class="install-panel hidden bg-[#0A101D] border border-[#1E293B] rounded-xl p-4 space-y-3 text-xs sm:text-sm text-slate-300">
-          <p data-i18n="installIosTitle" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Safari no iOS / iPadOS</p>
+        <div id="installPanel-ios" class="install-panel hidden bg-[var(--bg-input)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-3 text-xs sm:text-sm text-[var(--text-body)]">
+          <p data-i18n="installIosTitle" class="text-xs font-bold uppercase tracking-wider" style="color: var(--cat-loja);">Safari no iOS / iPadOS</p>
           <ol class="space-y-2.5">
             <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--cat-loja-bg); color: var(--cat-loja);">1</span>
               <span data-i18n="installIosStep1">Abra este site no Safari e toque no botão Compartilhar (quadrado com seta para cima) na barra inferior.</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--cat-loja-bg); color: var(--cat-loja);">2</span>
               <span data-i18n="installIosStep2">Role as opções e toque em “Adicionar à Tela de Início”.</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--cat-loja-bg); color: var(--cat-loja);">3</span>
               <span data-i18n="installIosStep3">Toque em “Adicionar” no canto superior direito.</span>
             </li>
           </ol>
         </div>
 
         <!-- Painel PC (Chrome / Edge) -->
-        <div id="installPanel-desktop" class="install-panel hidden bg-[#0A101D] border border-[#1E293B] rounded-xl p-4 space-y-3 text-xs sm:text-sm text-slate-300">
-          <p data-i18n="installDesktopTitle" class="text-xs font-bold uppercase tracking-wider text-pink-400">Chrome, Edge ou Brave no PC</p>
+        <div id="installPanel-desktop" class="install-panel hidden bg-[var(--bg-input)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-3 text-xs sm:text-sm text-[var(--text-body)]">
+          <p data-i18n="installDesktopTitle" class="text-xs font-bold uppercase tracking-wider" style="color: var(--cat-app);">Chrome, Edge ou Brave no PC</p>
           <ol class="space-y-2.5">
             <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--cat-app-bg); color: var(--cat-app);">1</span>
               <span data-i18n="installDesktopStep1">Clique no ícone de instalar na barra de endereço (lado direito) ou abra o menu (⋮).</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--cat-app-bg); color: var(--cat-app);">2</span>
               <span data-i18n="installDesktopStep2">Acesse “Transmitir, salvar e compartilhar” → “Instalar página como app”.</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-300 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" style="background-color: var(--cat-app-bg); color: var(--cat-app);">3</span>
               <span data-i18n="installDesktopStep3">Clique em “Instalar” para criar um atalho dedicado na área de trabalho.</span>
             </li>
           </ol>
@@ -845,7 +1217,7 @@
           id="closeInstallFooterBtn"
           type="button"
           data-i18n="installGotItBtn"
-          class="w-full h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition-colors cursor-pointer"
+          class="w-full h-10 rounded-xl bg-[var(--bg-pill)] hover:bg-[var(--bg-pill-hover)] text-xs sm:text-sm font-semibold text-[var(--text-body)] cursor-pointer"
         >
           Entendi
         </button>
@@ -866,11 +1238,35 @@
         IP: 'central_ps5_ip_v1',
         LINKS: 'central_ps5_links_v1',
         LANG: 'central_ps5_lang_v1',
+        THEME: 'central_ps5_theme_v1',
+      };
+
+      // Metadados dos 4 temas disponíveis
+      const THEMES = {
+        midnight: { themeColor: '#060A13', isDark: true },
+        light: { themeColor: '#F1F5F9', isDark: false },
+        oled: { themeColor: '#000000', isDark: true },
+        cosmic: { themeColor: '#0C0818', isDark: true },
+      };
+      const VALID_THEMES = Object.keys(THEMES);
+
+      // Portas antigas usadas como placeholder (para migração automática segura em loadState)
+      const OLD_DEFAULT_PORTS = {
+        'ex-3': '8081',
+        'ex-6': '8082',
+        'ex-7': '9090',
+        'ex-8': '9091',
+        'ex-9': '9092',
       };
 
       // Dicionário Multi-Línguas (Português, Inglês, Espanhol, Árabe, Francês, Alemão, Russo e Italiano)
       const TRANSLATIONS = {
         pt: {
+          themeBtnLabel: 'Tema',
+          themeMidnight: 'Midnight (Padrão)',
+          themeLight: 'Claro (Light)',
+          themeOled: 'OLED (Preto)',
+          themeCosmic: 'Cosmic (Roxo)',
           htmlLang: 'pt-BR',
           dir: 'ltr',
           pageTitle: 'Central PS5 — Painel de Atalhos',
@@ -972,6 +1368,11 @@
           toastRestored: 'Os 9 exemplos iniciais foram restaurados!',
         },
         en: {
+          themeBtnLabel: 'Theme',
+          themeMidnight: 'Midnight (Default)',
+          themeLight: 'Light',
+          themeOled: 'OLED Black',
+          themeCosmic: 'Cosmic Purple',
           htmlLang: 'en',
           dir: 'ltr',
           pageTitle: 'Central PS5 — Shortcuts Dashboard',
@@ -1073,6 +1474,11 @@
           toastRestored: 'The 9 default examples have been restored!',
         },
         es: {
+          themeBtnLabel: 'Tema',
+          themeMidnight: 'Midnight (Estándar)',
+          themeLight: 'Claro (Light)',
+          themeOled: 'OLED (Negro)',
+          themeCosmic: 'Cosmic (Púrpura)',
           htmlLang: 'es',
           dir: 'ltr',
           pageTitle: 'Central PS5 — Panel de Accesos',
@@ -1174,6 +1580,11 @@
           toastRestored: '¡Se restauraron los 9 ejemplos iniciales!',
         },
         ar: {
+          themeBtnLabel: 'المظهر',
+          themeMidnight: 'منتصف الليل (افتراضي)',
+          themeLight: 'فاتح (Light)',
+          themeOled: 'OLED (أسود)',
+          themeCosmic: 'كوني (بنفسجي)',
           htmlLang: 'ar',
           dir: 'rtl',
           pageTitle: 'Central PS5 — لوحة الاختصارات',
@@ -1275,6 +1686,11 @@
           toastRestored: 'تمت استعادة الأمثلة التسعة الافتراضية!',
         },
         fr: {
+          themeBtnLabel: 'Thème',
+          themeMidnight: 'Minuit (Défaut)',
+          themeLight: 'Clair (Light)',
+          themeOled: 'OLED (Noir)',
+          themeCosmic: 'Cosmique (Violet)',
           htmlLang: 'fr',
           dir: 'ltr',
           pageTitle: 'Central PS5 — Tableau de Raccourcis',
@@ -1376,6 +1792,11 @@
           toastRestored: 'Les 9 exemples par défaut ont été restaurés !',
         },
         de: {
+          themeBtnLabel: 'Design',
+          themeMidnight: 'Midnight (Standard)',
+          themeLight: 'Hell (Light)',
+          themeOled: 'OLED (Schwarz)',
+          themeCosmic: 'Cosmic (Lila)',
           htmlLang: 'de',
           dir: 'ltr',
           pageTitle: 'Central PS5 — Schnellzugriff-Dashboard',
@@ -1477,6 +1898,11 @@
           toastRestored: 'Die 9 Standardbeispiele wurden wiederhergestellt!',
         },
         ru: {
+          themeBtnLabel: 'Тема',
+          themeMidnight: 'Полночь (Стандарт)',
+          themeLight: 'Светлая (Light)',
+          themeOled: 'OLED (Чёрный)',
+          themeCosmic: 'Космос (Фиолет.)',
           htmlLang: 'ru',
           dir: 'ltr',
           pageTitle: 'Central PS5 — Панель Ярлыков',
@@ -1578,6 +2004,11 @@
           toastRestored: '9 стандартных примеров восстановлены!',
         },
         it: {
+          themeBtnLabel: 'Tema',
+          themeMidnight: 'Midnight (Predefinito)',
+          themeLight: 'Chiaro (Light)',
+          themeOled: 'OLED (Nero)',
+          themeCosmic: 'Cosmic (Viola)',
           htmlLang: 'it',
           dir: 'ltr',
           pageTitle: 'Central PS5 — Pannello Scorciatoie',
@@ -1683,7 +2114,7 @@
       // IP padrão inicial
       const DEFAULT_IP = '192.168.0.73';
 
-      // 9 exemplos iniciais com ícones oficiais configurados
+      // 9 exemplos iniciais com ícones oficiais e portas reais atualizadas
       const DEFAULT_LINKS = [
         {
           id: 'ex-1',
@@ -1702,7 +2133,7 @@
         {
           id: 'ex-3',
           name: 'Cheat Runner',
-          rawInput: '8081',
+          rawInput: '9999',
           category: 'apps',
           customIcon: 'https://raw.githubusercontent.com/notmaj0r/CheatRunner/main/CheatRunner.png',
         },
@@ -1723,55 +2154,52 @@
         {
           id: 'ex-6',
           name: 'Prospero Gallery',
-          rawInput: '8082',
+          rawInput: '1337',
           category: 'apps',
           customIcon: 'https://github.com/AmineWallah/ProsperoGallery/raw/main/assets/icon0.png',
         },
         {
           id: 'ex-7',
           name: 'PS5 Download Manager',
-          rawInput: '9090',
+          rawInput: '8130',
           category: 'payloads',
           customIcon: 'https://i.imgur.com/XS1dVAx.png',
         },
         {
           id: 'ex-8',
           name: 'Payload Manager',
-          rawInput: '9091',
+          rawInput: '8084',
           category: 'payloads',
           customIcon: 'https://github.com/itsPLK/ps5-payload-manager/raw/main/assets/icon0.png',
         },
         {
           id: 'ex-9',
           name: 'Prospero Manager',
-          rawInput: '9092',
+          rawInput: '7070',
           category: 'payloads',
           customIcon: 'https://github.com/notmaj0r/ProsperoMgr/raw/main/ProsperoMgr.png',
         },
       ];
 
-      // Metadados visuais por categoria
+      // Metadados visuais por categoria (utilizam CSS variables para se adaptar a todos os temas)
       const CATEGORY_META = {
         payloads: {
           labelKey: 'catBadgePayloads',
-          color: '#3B82F6',
-          badgeClass: 'text-[#3B82F6]',
-          iconBoxClass: 'bg-[#3B82F6]/15 text-[#3B82F6] border-[#3B82F6]/20',
-          svg: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><polyline points="8 10 11 13 8 16"/><line x1="13" y1="16" x2="16" y2="16"/></svg>`,
+          badgeClass: 'cat-badge-payloads',
+          iconBoxClass: 'cat-icon-payloads',
+          svg: '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><polyline points="8 10 11 13 8 16"/><line x1="13" y1="16" x2="16" y2="16"/></svg>',
         },
         lojas: {
           labelKey: 'catBadgeLojas',
-          color: '#10B981',
-          badgeClass: 'text-[#10B981]',
-          iconBoxClass: 'bg-[#10B981]/15 text-[#10B981] border-[#10B981]/20',
-          svg: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+          badgeClass: 'cat-badge-lojas',
+          iconBoxClass: 'cat-icon-lojas',
+          svg: '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
         },
         apps: {
           labelKey: 'catBadgeApps',
-          color: '#EC4899',
-          badgeClass: 'text-[#EC4899]',
-          iconBoxClass: 'bg-[#EC4899]/15 text-[#EC4899] border-[#EC4899]/20',
-          svg: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`,
+          badgeClass: 'cat-badge-apps',
+          iconBoxClass: 'cat-icon-apps',
+          svg: '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>',
         },
       };
 
@@ -1780,6 +2208,7 @@
         ps5Ip: DEFAULT_IP,
         links: [],
         lang: 'pt',
+        theme: 'midnight',
         selectedCategory: 'payloads',
         activeFilter: 'all',
         searchQuery: '',
@@ -1788,6 +2217,49 @@
 
       // Referência ao evento nativo de instalação PWA (Chrome / Edge / Android)
       let deferredInstallPrompt = null;
+
+      // ==================== TEMAS (APLICAR + DROPDOWN) ====================
+
+      function applyTheme() {
+        const themeKey = VALID_THEMES.includes(state.theme) ? state.theme : 'midnight';
+        const meta = THEMES[themeKey];
+
+        document.documentElement.setAttribute('data-theme', themeKey);
+        document.documentElement.classList.toggle('dark', meta.isDark);
+
+        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute('content', meta.themeColor);
+        }
+
+        // Atualiza destaque e ícone de check no dropdown
+        document.querySelectorAll('.theme-option-btn').forEach((btn) => {
+          const isActive = btn.dataset.themeChoice === themeKey;
+          btn.classList.toggle('bg-[var(--accent-soft)]', isActive);
+          btn.classList.toggle('text-[var(--accent-text)]', isActive);
+          btn.classList.toggle('text-[var(--text-body)]', !isActive);
+          btn.classList.toggle('font-semibold', isActive);
+          btn.classList.toggle('font-medium', !isActive);
+          const check = btn.querySelector('.theme-check');
+          if (check) check.classList.toggle('hidden', !isActive);
+        });
+      }
+
+      function closeThemeMenu() {
+        const dropdown = document.getElementById('themeMenuDropdown');
+        const btn = document.getElementById('themeMenuBtn');
+        if (dropdown) dropdown.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+
+      function toggleThemeMenu() {
+        const dropdown = document.getElementById('themeMenuDropdown');
+        const btn = document.getElementById('themeMenuBtn');
+        if (!dropdown || !btn) return;
+        const willOpen = dropdown.classList.contains('hidden');
+        dropdown.classList.toggle('hidden', !willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      }
 
       // ==================== PWA (MANIFEST ESTÁTICO + SERVICE WORKER + INSTALAÇÃO) ====================
 
@@ -1855,9 +2327,9 @@
         document.querySelectorAll('.install-tab-btn').forEach((btn) => {
           const active = btn.dataset.installTab === tabName;
           if (active) {
-            btn.className = 'install-tab-btn h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-[#1E293B] text-white shadow-sm';
+            btn.className = 'install-tab-btn h-9 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--bg-pill)] text-[var(--text-primary)] shadow-sm';
           } else {
-            btn.className = 'install-tab-btn h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200';
+            btn.className = 'install-tab-btn h-9 rounded-lg text-xs font-semibold cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
           }
         });
 
@@ -2088,6 +2560,9 @@
 
       function loadState() {
         try {
+          const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+          state.theme = savedTheme && VALID_THEMES.includes(savedTheme) ? savedTheme : 'midnight';
+
           const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
           if (savedLang && TRANSLATIONS[savedLang]) {
             state.lang = savedLang;
@@ -2106,13 +2581,30 @@
               const defaultIconMap = Object.fromEntries(
                 DEFAULT_LINKS.filter((d) => d.customIcon).map((d) => [d.id, d.customIcon])
               );
+              const defaultPortMap = Object.fromEntries(
+                DEFAULT_LINKS.map((d) => [d.id, d.rawInput])
+              );
               let updatedDefaults = false;
               state.links = parsed.map((item) => {
-                if (item && defaultIconMap[item.id] && !item.customIcon) {
+                if (!item) return item;
+                let nextItem = item;
+
+                // Migração única e segura das portas antigas de placeholder para as portas corretas
+                if (
+                  Object.prototype.hasOwnProperty.call(OLD_DEFAULT_PORTS, item.id) &&
+                  String(item.rawInput || '').trim() === OLD_DEFAULT_PORTS[item.id]
+                ) {
+                  nextItem = { ...nextItem, rawInput: defaultPortMap[item.id] };
                   updatedDefaults = true;
-                  return { ...item, customIcon: defaultIconMap[item.id] };
                 }
-                return item;
+
+                // Backfill de ícones oficiais nos exemplos iniciais sem sobrescrever ícones personalizados
+                if (defaultIconMap[item.id] && !nextItem.customIcon) {
+                  nextItem = { ...nextItem, customIcon: defaultIconMap[item.id] };
+                  updatedDefaults = true;
+                }
+
+                return nextItem;
               });
               if (updatedDefaults) saveState();
               return;
@@ -2122,6 +2614,7 @@
           state.links = JSON.parse(JSON.stringify(DEFAULT_LINKS));
           saveState();
         } catch (err) {
+          state.theme = 'midnight';
           state.ps5Ip = DEFAULT_IP;
           state.links = JSON.parse(JSON.stringify(DEFAULT_LINKS));
         }
@@ -2132,6 +2625,7 @@
           localStorage.setItem(STORAGE_KEYS.IP, state.ps5Ip);
           localStorage.setItem(STORAGE_KEYS.LINKS, JSON.stringify(state.links));
           localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
+          localStorage.setItem(STORAGE_KEYS.THEME, state.theme);
         } catch (err) {
           showToast(t('toastSaveError'), 'error');
         }
@@ -2144,19 +2638,16 @@
         const toast = document.createElement('div');
 
         const styles = {
-          success: 'bg-[#0F1624] border-emerald-500/40 text-emerald-100',
-          info: 'bg-[#0F1624] border-blue-500/40 text-blue-100',
-          error: 'bg-[#0F1624] border-red-500/40 text-red-100',
+          success: { border: 'border-emerald-500/40', color: 'var(--toast-success-text)', dot: 'bg-emerald-500' },
+          info: { border: 'border-blue-500/40', color: 'var(--toast-info-text)', dot: 'bg-blue-500' },
+          error: { border: 'border-red-500/40', color: 'var(--toast-error-text)', dot: 'bg-red-500' },
         };
-        const dotStyles = {
-          success: 'bg-emerald-400',
-          info: 'bg-blue-400',
-          error: 'bg-red-400',
-        };
+        const chosen = styles[type] || styles.info;
 
-        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-xs sm:text-sm font-medium transition-all duration-300 opacity-0 translate-y-2 ${styles[type] || styles.info}`;
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[var(--bg-card)] border ${chosen.border} shadow-2xl text-xs sm:text-sm font-medium transition-all duration-300 opacity-0 translate-y-2`;
+        toast.style.color = chosen.color;
         toast.innerHTML = `
-          <span class="w-2 h-2 rounded-full shrink-0 ${dotStyles[type] || dotStyles.info}"></span>
+          <span class="w-2 h-2 rounded-full shrink-0 ${chosen.dot}"></span>
           <span class="leading-snug">${escapeHtml(message)}</span>
         `;
 
@@ -2252,9 +2743,9 @@
 
       function buildAddressPrefixIcon(resolved) {
         if (resolved.isLocal) {
-          return `<svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
+          return '<svg class="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
         }
-        return `<svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+        return '<svg class="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
       }
 
       function renderCards() {
@@ -2293,24 +2784,24 @@
             const resolved = resolveLink(link.rawInput, state.ps5Ip);
 
             return `
-              <article class="group relative bg-[#0F1624] hover:bg-[#131C2E] border border-[#1E293B] hover:border-slate-600/80 rounded-2xl transition-all duration-200 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-xl hover:shadow-black/30 hover:-translate-y-0.5">
+              <article class="shortcut-card group relative border rounded-2xl transition-all duration-200 flex flex-col justify-between overflow-hidden shadow-sm hover:-translate-y-0.5">
                 <!-- Área clicável principal do card -->
                 <a
                   href="${escapeHtml(resolved.href)}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex-1 p-5 flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 rounded-2xl"
+                  class="flex-1 p-5 flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[var(--accent)] rounded-2xl"
                 >
                   <div class="flex items-start justify-between gap-2">
                     ${buildCardIconHtml(link, resolved)}
                   </div>
 
                   <div class="space-y-1.5 min-w-0">
-                    <h3 class="text-[15px] font-bold text-white leading-snug line-clamp-2 group-hover:text-blue-300 transition-colors">
+                    <h3 class="card-title text-[15px] font-bold text-[var(--text-primary)] leading-snug line-clamp-2 transition-colors">
                       ${escapeHtml(link.name)}
                     </h3>
 
-                    <div class="flex items-center gap-1.5 text-xs text-slate-400 min-w-0">
+                    <div class="flex items-center gap-1.5 text-xs text-[var(--text-secondary)] min-w-0">
                       ${buildAddressPrefixIcon(resolved)}
                       <span dir="ltr" class="truncate font-mono text-[11.5px]">${escapeHtml(resolved.display)}</span>
                     </div>
@@ -2322,7 +2813,7 @@
                     </span>
                     ${
                       resolved.isLocal
-                        ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400">${escapeHtml(t('localTag'))}</span>`
+                        ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded" style="background-color: var(--badge-local-bg); color: var(--badge-local-text);">${escapeHtml(t('localTag'))}</span>`
                         : ''
                     }
                   </div>
@@ -2334,7 +2825,7 @@
                   data-edit-id="${escapeHtml(link.id)}"
                   title="Editar ou excluir atalho"
                   aria-label="Editar ${escapeHtml(link.name)}"
-                  class="edit-card-btn absolute top-3 end-3 p-2.5 rounded-xl bg-[#0A101D]/80 hover:bg-slate-800 border border-[#1E293B] text-slate-400 hover:text-white opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer"
+                  class="edit-card-btn absolute top-3 end-3 p-2.5 rounded-xl bg-[var(--bg-input)] hover:bg-[var(--bg-pill)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer"
                 >
                   <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
@@ -2353,11 +2844,11 @@
         document.querySelectorAll('.category-selector').forEach((btn) => {
           const isSelected = btn.dataset.category === state.selectedCategory;
           if (isSelected) {
-            btn.classList.add('bg-[#1E293B]', 'text-white', 'shadow-sm');
-            btn.classList.remove('text-slate-400');
+            btn.classList.add('bg-[var(--bg-pill)]', 'text-[var(--text-primary)]', 'shadow-sm');
+            btn.classList.remove('text-[var(--text-secondary)]');
           } else {
-            btn.classList.remove('bg-[#1E293B]', 'text-white', 'shadow-sm');
-            btn.classList.add('text-slate-400');
+            btn.classList.remove('bg-[var(--bg-pill)]', 'text-[var(--text-primary)]', 'shadow-sm');
+            btn.classList.add('text-[var(--text-secondary)]');
           }
         });
       }
@@ -2368,24 +2859,24 @@
 
         if (!raw) {
           hintEl.innerHTML = `
-            <svg class="w-3.5 h-3.5 text-blue-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-3.5 h-3.5 text-[var(--accent)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="16" x2="12" y2="12"></line>
               <line x1="12" y1="8" x2="12.01" y2="8"></line>
             </svg>
-            <span>${escapeHtml(t('hintTipPrefix'))} <code class="text-slate-200 font-mono">8080</code>${escapeHtml(t('hintTipSuffix'))}</span>
+            <span>${escapeHtml(t('hintTipPrefix'))} <code class="text-[var(--text-primary)] font-mono">8080</code>${escapeHtml(t('hintTipSuffix'))}</span>
           `;
           return;
         }
 
         const resolved = resolveLink(raw, state.ps5Ip);
         const tag = resolved.isLocal
-          ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold text-[10px]">${escapeHtml(t('hintTagLocal'))}</span>`
-          : `<span class="px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400 font-semibold text-[10px]">${escapeHtml(t('hintTagExternal'))}</span>`;
+          ? `<span class="px-1.5 py-0.5 rounded font-semibold text-[10px]" style="background-color: var(--badge-emerald-bg); color: var(--badge-emerald-text);">${escapeHtml(t('hintTagLocal'))}</span>`
+          : `<span class="px-1.5 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold text-[10px]">${escapeHtml(t('hintTagExternal'))}</span>`;
 
         hintEl.innerHTML = `
           ${tag}
-          <span class="truncate">${escapeHtml(t('hintWillOpen'))} <code dir="ltr" class="text-slate-200 font-mono">${escapeHtml(resolved.href)}</code></span>
+          <span class="truncate">${escapeHtml(t('hintWillOpen'))} <code dir="ltr" class="text-[var(--text-primary)] font-mono">${escapeHtml(resolved.href)}</code></span>
         `;
       }
 
@@ -2395,9 +2886,9 @@
         document.querySelectorAll('.edit-cat-btn').forEach((btn) => {
           const isSelected = btn.dataset.editCat === state.editCategory;
           if (isSelected) {
-            btn.className = 'edit-cat-btn rounded-lg text-xs font-semibold transition-all cursor-pointer bg-[#1E293B] text-white shadow-sm';
+            btn.className = 'edit-cat-btn rounded-lg text-xs font-semibold cursor-pointer bg-[var(--bg-pill)] text-[var(--text-primary)] shadow-sm';
           } else {
-            btn.className = 'edit-cat-btn rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200';
+            btn.className = 'edit-cat-btn rounded-lg text-xs font-semibold cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
           }
         });
       }
@@ -2460,6 +2951,7 @@
             version: 1,
             exportedAt: new Date().toISOString(),
             ps5Ip: state.ps5Ip,
+            theme: state.theme,
             links: state.links,
           },
           null,
@@ -2494,6 +2986,31 @@
             state.lang = nextLang;
             saveState();
             applyTranslations();
+          }
+        });
+
+        // Menu de temas de cores
+        document.getElementById('themeMenuBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleThemeMenu();
+        });
+
+        document.querySelectorAll('.theme-option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = btn.dataset.themeChoice;
+            if (VALID_THEMES.includes(chosen)) {
+              state.theme = chosen;
+              applyTheme();
+              saveState();
+              closeThemeMenu();
+            }
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          const wrapper = document.getElementById('themeMenuWrapper');
+          if (wrapper && !wrapper.contains(e.target)) {
+            closeThemeMenu();
           }
         });
 
@@ -2589,11 +3106,11 @@
             document.querySelectorAll('.filter-tab').forEach((tabEl) => {
               const active = tabEl.dataset.filter === state.activeFilter;
               if (active) {
-                tabEl.classList.add('text-white', 'border-blue-500', 'font-semibold');
-                tabEl.classList.remove('text-slate-400', 'border-transparent', 'font-medium');
+                tabEl.classList.add('text-[var(--text-primary)]', 'border-[var(--accent)]', 'font-semibold');
+                tabEl.classList.remove('text-[var(--text-secondary)]', 'border-transparent', 'font-medium');
               } else {
-                tabEl.classList.remove('text-white', 'border-blue-500', 'font-semibold');
-                tabEl.classList.add('text-slate-400', 'border-transparent', 'font-medium');
+                tabEl.classList.remove('text-[var(--text-primary)]', 'border-[var(--accent)]', 'font-semibold');
+                tabEl.classList.add('text-[var(--text-secondary)]', 'border-transparent', 'font-medium');
               }
             });
             renderCards();
@@ -2742,6 +3259,11 @@
                 state.ps5Ip = sanitizeIp(data.ps5Ip) || state.ps5Ip;
               }
 
+              if (data.theme && VALID_THEMES.includes(data.theme)) {
+                state.theme = data.theme;
+                applyTheme();
+              }
+
               state.links = sanitizedLinks;
               saveState();
               updateIpDisplays();
@@ -2770,12 +3292,13 @@
           showToast(t('toastRestored'), 'info');
         });
 
-        // Fechar modais com tecla ESC
+        // Fechar modais e menus com tecla ESC
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             closeEditModal();
             closeBackupModal();
             closeInstallModal();
+            closeThemeMenu();
           }
         });
 
@@ -2796,6 +3319,7 @@
 
       function init() {
         loadState();
+        applyTheme();
         updateIpDisplays();
         updateCategorySelectorUI();
         applyTranslations();
